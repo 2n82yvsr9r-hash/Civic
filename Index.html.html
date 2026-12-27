@@ -1,0 +1,3984 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hamza DLF 087">
+<meta name="theme-color" content="#050814">
+<title>Hamza — Civic X (DLF 087)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --surface: #131c31;
+    --surface-2: #19243d;
+    --border: #26334d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #0056d6;
+    --primary-soft: rgba(0, 86, 214, 0.22);
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.18);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.18);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.18);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.18);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.18);
+    --radius: 14px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary-soft: rgba(0, 86, 214, 0.12);
+    --blue-soft: #dbeafe;
+    --green-soft: #dcfce7;
+    --amber-soft: #fef3c7;
+    --red-soft: #fee2e2;
+    --purple-soft: #ede9fe;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 72px;
+    line-height: 1.45;
+  }
+
+  /* Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .plate {
+    background: #facc15; color: #0f172a;
+    font-size: 11px; font-weight: 900; padding: 4px 8px; border-radius: 6px;
+    white-space: nowrap; flex-shrink: 0; border: 1.5px solid #0f172a;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
+  .brand p { font-size: 11.5px; color: var(--muted); }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 9px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 14px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid transparent; border-radius: 10px;
+    padding: 9px 13px; font-size: 13px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap; transition: opacity 0.14s ease, transform 0.1s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+  .btn-purple { background: #7c3aed; color: #fff; }
+  .btn-outline { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-block { width: 100%; }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  }
+  .card-title { font-size: 14px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  /* Calendar Controls */
+  .cal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .cal-title { font-size: 20px; font-weight: 800; }
+  .cal-nav { display: flex; gap: 6px; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+  }
+  .stat-pill {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; text-align: center;
+  }
+  .stat-pill small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+  .stat-pill strong { font-size: 15px; font-weight: 800; }
+
+  .legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted);
+    margin-bottom: 10px; font-weight: 600;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  .weekdays {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 8px;
+    text-align: center; font-size: 11.5px; font-weight: 800; color: var(--muted);
+    letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px;
+    perspective: 1100px;
+  }
+  .day-card {
+    background: linear-gradient(155deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 55%), var(--surface);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-bottom: 5px solid #0f172a;
+    border-radius: 15px;
+    min-height: 112px;
+    padding: 9px 9px 8px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    cursor: pointer; position: relative; overflow: hidden;
+    transform-style: preserve-3d;
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.18s ease;
+  }
+  [data-theme="light"] .day-card {
+    background: linear-gradient(155deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1px solid #cbd5e1;
+    border-bottom: 5px solid #94a3b8;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .day-card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 42%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .day-card:hover {
+    transform: translateY(-5px) rotateX(6deg) scale(1.03);
+    border-color: var(--primary);
+    box-shadow: 0 15px 26px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(59,130,246,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+    z-index: 3;
+  }
+  .day-card:active {
+    transform: translateY(2px) scale(0.97);
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .day-card.other { opacity: 0.28; pointer-events: none; box-shadow: none; border-bottom-width: 2px; }
+  .day-card.today {
+    box-shadow: 0 0 0 2px var(--amber), 0 10px 20px rgba(245,158,11,0.24), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .day-card.finished {
+    background: linear-gradient(155deg, rgba(59,130,246,0.30) 0%, rgba(30,58,138,0.22) 100%), var(--surface);
+    border-color: rgba(96,165,250,0.52);
+    border-bottom: 5px solid #1d4ed8;
+  }
+  .day-card.active-trip {
+    background: linear-gradient(155deg, rgba(245,158,11,0.32) 0%, rgba(180,83,9,0.22) 100%), var(--surface);
+    border-color: rgba(251,191,36,0.68);
+    border-bottom: 5px solid #b45309;
+  }
+  .day-card.upcoming {
+    background: linear-gradient(155deg, rgba(34,197,94,0.28) 0%, rgba(21,128,61,0.22) 100%), var(--surface);
+    border-color: rgba(74,222,128,0.55);
+    border-bottom: 5px solid #15803d;
+  }
+
+  .day-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; position: relative; z-index: 1; }
+  .day-num-wrap { display: flex; flex-direction: column; line-height: 1.05; }
+  .day-num { font-size: 19px; font-weight: 900; letter-spacing: -0.4px; }
+  .day-wk { display: none; font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+  .badge-b {
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 7px;
+    background: var(--primary); color: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .day-card.finished .badge-b { background: #2563eb; }
+  .day-card.active-trip .badge-b { background: #d97706; }
+  .day-card.upcoming .badge-b { background: #16a34a; }
+
+  .day-info { font-size: 11.5px; font-weight: 700; line-height: 1.25; position: relative; z-index: 1; }
+  .day-agent { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; font-weight: 800; margin-bottom: 3px; }
+  .day-dots { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+  .mini-tag {
+    font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 5px;
+    white-space: nowrap;
+  }
+  .mini-tag.car { background: var(--red-soft); color: var(--red); }
+  .mini-tag.home { background: var(--purple-soft); color: var(--purple); }
+
+  /* Breakdown Page */
+  /* SADAPAY-STYLE BENTO HERO (Available, Pending, Total Balance) */
+  .bento-hero {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 11px;
+    margin-bottom: 14px;
+    min-height: 236px;
+  }
+  .bento-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .bento-avail {
+    grid-row: 1 / span 2;
+    background: linear-gradient(155deg, #0de2b9 0%, #06c2a8 52%, #00a896 100%);
+  }
+  .bento-pending {
+    background: linear-gradient(135deg, #2ca8ff 0%, #0d84f5 100%);
+  }
+  .bento-total {
+    background: linear-gradient(135deg, #ff8f7c 0%, #fb6b5b 100%);
+  }
+  .bento-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .bento-label {
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px; opacity: 0.95;
+  }
+  .bento-eye {
+    background: rgba(255,255,255,0.20); border: none; color: #fff;
+    width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; line-height: 1; padding: 0;
+  }
+  .bento-arrow { font-size: 16px; font-weight: 900; opacity: 0.9; line-height: 1; }
+  .bento-avail-val {
+    font-size: 30px; font-weight: 900; letter-spacing: -0.6px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.16);
+    margin: auto 0;
+    word-break: break-word;
+  }
+  .bento-sm-val {
+    font-size: 20px; font-weight: 900; letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.14);
+    margin-top: 6px;
+  }
+  .bento-brand-dots { display: flex; align-items: center; }
+  .bento-brand-dots i {
+    display: inline-block; width: 20px; height: 20px; border-radius: 50%;
+  }
+  .bento-brand-dots i:first-child { background: #ef4444; }
+  .bento-brand-dots i:last-child { background: rgba(245,158,11,0.92); margin-left: -8px; }
+
+  /* 5 MINI SPEEDOMETER DIAL CARDS */
+  .speedo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .speedo-grid-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-width: 72%;
+    margin: 0 auto 14px;
+  }
+  .speedo-card {
+    background: radial-gradient(circle at 50% 35%, rgba(17,29,56,0.92), var(--surface) 78%);
+    border: 1px solid rgba(56,189,248,0.22);
+    border-radius: 18px;
+    padding: 8px 6px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.32);
+  }
+  .speedo-card svg { width: 100%; max-width: 96px; height: auto; display: block; }
+  .speedo-card small {
+    font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px;
+    text-transform: uppercase; color: var(--muted); margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* GOLDEN PAID TICK MINI BOX ON CALENDAR DATE CARDS */
+  .paid-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    border: 1.5px solid rgba(251, 191, 36, 0.72);
+    background: rgba(15, 23, 42, 0.45);
+    font-size: 9px;
+    font-weight: 900;
+    line-height: 1;
+    color: transparent;
+    flex-shrink: 0;
+  }
+  .paid-box.is-paid {
+    background: linear-gradient(135deg, #fde047, #d97706);
+    border-color: #fef08a;
+    color: #1f1300;
+    box-shadow: 0 0 6px rgba(251, 191, 36, 0.72);
+  }
+
+  /* SINGLE-DAY BIG SPOTLIGHT CARD */
+  .cal-single-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 18px 0 24px;
+  }
+  .day-card.big-single {
+    width: 236px !important;
+    height: 236px !important;
+    min-height: 236px !important;
+    max-width: 236px !important;
+    padding: 26px 20px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+  }
+  .day-card.big-single .day-num { font-size: 56px !important; line-height: 1 !important; }
+  .day-card.big-single .day-wk { font-size: 13px !important; letter-spacing: 1.6px !important; margin-top: 4px !important; }
+  .day-card.big-single .shift-chip { font-size: 12px !important; padding: 3px 9px !important; }
+  .day-card.big-single .day-agent { font-size: 14px !important; max-width: 88% !important; }
+  .day-card.big-single .exp-dot-chip { font-size: 11px !important; padding: 2.5px 7px !important; }
+  .day-card.big-single .exp-dot { width: 8px !important; height: 8px !important; }
+  .day-card.big-single .paid-box { width: 18px; height: 18px; font-size: 12px; border-radius: 5px; }
+  .cal-nav .btn.cal-mode-active {
+    background: linear-gradient(135deg, #0066ff, #00c8ff);
+    color: #fff;
+    border-color: #38bdf8;
+    box-shadow: 0 0 10px rgba(0,229,255,0.4);
+  }
+
+  /* PAGE 2: ATM AVAILABLE CARD + 7 CIRCULAR CARDS */
+  .atm-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #0b2447 0%, #0056d6 52%, #00a8e8 100%);
+    border: 1px solid rgba(0, 229, 255, 0.55);
+    box-shadow: 0 14px 30px rgba(0, 102, 255, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
+    color: #ffffff;
+    min-height: 126px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .atm-card::before {
+    content: "";
+    position: absolute;
+    top: -40%; right: -12%;
+    width: 190px; height: 190px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.22), transparent 70%);
+    pointer-events: none;
+  }
+  .atm-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .atm-chip {
+    width: 34px; height: 24px; border-radius: 5px;
+    background: linear-gradient(135deg, #fde68a, #d97706);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+  }
+  .atm-label { font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; opacity: 0.92; }
+  .atm-amount {
+    font-size: 32px; font-weight: 900; letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.28);
+    position: relative; z-index: 1;
+    margin-top: 10px;
+  }
+  .atm-sub { font-size: 11px; font-weight: 700; opacity: 0.82; position: relative; z-index: 1; margin-top: 2px; }
+
+  .bd-circles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+    justify-items: center;
+  }
+  /* Keep exact 3 circular cards per row (2 rows x 3) */
+  .bd-orb {
+    width: 100%;
+    max-width: 118px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.08), var(--surface) 72%);
+    border: 1.5px solid var(--orb-col, rgba(0,229,255,0.45));
+    box-shadow: 0 8px 18px rgba(0,0,0,0.34), 0 0 14px var(--orb-glow, rgba(0,229,255,0.16));
+  }
+  .bd-orb small {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .bd-orb strong {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--orb-txt, var(--text));
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tx-tab {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); padding: 9px 4px;
+    font-size: 12px; font-weight: 800; border-radius: 10px;
+    text-align: center; white-space: nowrap;
+  }
+  .tx-tab.active[data-tx-tab="self"] {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    color: #fff; border-color: #c084fc;
+    box-shadow: 0 3px 0 #4c1d95, 0 0 12px rgba(192,132,252,0.4);
+  }
+  .tx-tab.active[data-tx-tab="car"] {
+    background: linear-gradient(135deg, #e11d48, #ff3b6b);
+    color: #fff; border-color: #ff6b8f;
+    box-shadow: 0 3px 0 #881337, 0 0 12px rgba(255,59,107,0.4);
+  }
+  .tx-tab.active[data-tx-tab="KK"],
+  .tx-tab.active[data-tx-tab="Sikander"] {
+    background: linear-gradient(135deg, #0066ff, #00c8ff);
+    color: #fff; border-color: #38bdf8;
+    box-shadow: 0 3px 0 #003a99, 0 0 12px rgba(0,229,255,0.4);
+  }
+  .tx-tab.active[data-tx-tab="pending"] {
+    background: linear-gradient(135deg, #d97706, #ffb800);
+    color: #0b1020; border-color: #fde047;
+    box-shadow: 0 3px 0 #92400e, 0 0 12px rgba(255,184,0,0.4);
+  }
+  .seg-tabs {
+    display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--border);
+    padding: 5px; border-radius: 12px; margin-bottom: 12px;
+  }
+  .seg-btn {
+    flex: 1; border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 8px; border-radius: 8px; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--primary); color: #fff; }
+
+  .hero-net {
+    background: linear-gradient(135deg, #003e9c 0%, #0056d6 100%);
+    color: #fff; border-radius: 16px; padding: 18px; margin-bottom: 12px;
+  }
+  .hero-net small { font-size: 12px; opacity: 0.88; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .hero-net .big { font-size: 30px; font-weight: 900; margin-top: 4px; }
+  .hero-net .sub { font-size: 12px; opacity: 0.88; margin-top: 4px; }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px;
+  }
+  .kpi small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+  .kpi strong { font-size: 18px; font-weight: 900; white-space: nowrap; }
+  .kpi .hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  .calc-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px;
+  }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-row strong { white-space: nowrap; }
+  .bar-bg { width: 100%; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+
+  .txt-blue { color: var(--blue); }
+  .txt-green { color: var(--green); }
+  .txt-amber { color: var(--amber); }
+  .txt-red { color: var(--red); }
+  .txt-purple { color: var(--purple); }
+
+  /* Forms & Settings */
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; font-family: inherit; font-size: 14px;
+    padding: 9px 11px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text); outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Top Navigation Bar (clear of Tiiny.host bottom banner & iPhone home bar) */
+  .bottom-nav {
+    position: sticky; top: 61px; z-index: 35;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .nav-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 7px 4px; border-radius: 10px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .nav-btn svg { width: 20px; height: 20px; stroke-width: 2; }
+  .nav-btn.active { background: var(--primary-soft); color: var(--blue); }
+
+  /* 3D Animated Modals */
+  @keyframes modalBgFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes modal3DFlipIn {
+    0% {
+      opacity: 0;
+      transform: translateY(42px) scale(0.84) rotateX(26deg) rotateY(-6deg);
+    }
+    55% {
+      opacity: 1;
+      transform: translateY(-6px) scale(1.015) rotateX(-5deg) rotateY(1.5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg);
+    }
+  }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(2, 6, 23, 0.74);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    perspective: 1200px;
+    display: none; align-items: center; justify-content: center;
+    padding: 12px;
+  }
+  .modal-bg.open {
+    display: flex;
+    animation: modalBgFade 0.22s ease-out both;
+  }
+  .modal {
+    background: linear-gradient(165deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 40%), var(--surface);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-bottom: 5px solid #0f172a;
+    border-radius: 22px; width: 100%; max-width: 520px;
+    max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    transform-style: preserve-3d;
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(59,130,246,0.18), inset 0 1px 0 rgba(255,255,255,0.22);
+    transform-origin: center bottom;
+  }
+  .modal-bg.open .modal {
+    animation: modal3DFlipIn 0.42s cubic-bezier(0.18, 0.89, 0.32, 1.15) both;
+  }
+  [data-theme="light"] .modal {
+    border: 1px solid #cbd5e1;
+    border-bottom: 5px solid #94a3b8;
+    box-shadow: 0 26px 55px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+  .modal form { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden; }
+  .modal-head {
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    flex-shrink: 0;
+  }
+  .modal-head h3 { font-size: 16px; font-weight: 800; }
+  .modal-body { padding: 14px 16px; overflow-y: auto; flex: 1; min-height: 0; }
+  .modal-foot {
+    padding: 11px 16px; border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    flex-shrink: 0; background: var(--surface);
+  }
+
+  .hist-item {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 11px; padding: 11px 12px; margin-bottom: 8px;
+  }
+  .hist-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+  .hist-tag {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .hist-tag.trip { background: var(--blue-soft); color: var(--blue); }
+  .hist-tag.car { background: var(--red-soft); color: var(--red); }
+  .hist-tag.home { background: var(--purple-soft); color: var(--purple); }
+  .hist-tag.pay { background: var(--green-soft); color: var(--green); }
+  .hist-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+  .quick-add-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+
+  .confirm-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.4);
+    padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-top: 10px;
+  }
+  .confirm-bar.show { display: flex; }
+
+  .toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(60px);
+    background: #0f172a; color: #fff; border: 1px solid #334155;
+    padding: 9px 16px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+    opacity: 0; transition: all 0.2s ease; z-index: 99; pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 679px) {
+    .weekdays { display: none; }
+    .cal-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .day-card { min-height: 94px; padding: 8px; border-radius: 14px; }
+    .day-card.other { display: none; }
+    .day-num { font-size: 20px; }
+    .day-wk { display: block; }
+    .day-agent { font-size: 11.5px; }
+    .mini-tag { font-size: 9.5px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .row-2 { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .topbar, .bottom-nav, .seg-tabs, .no-print { display: none !important; }
+    body { padding-bottom: 0; background: #fff; color: #000; }
+    .card, .kpi { border: 1px solid #ccc; background: #fff; color: #000; }
+  }
+  .chart-duo {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;
+  }
+  .chart-duo > .card { margin-bottom: 0; }
+  .donut-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    margin-bottom: 6px;
+  }
+  .donut-svg { width: 124px; height: 124px; flex-shrink: 0; }
+  .donut-legend {
+    width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+  }
+  .leg-row {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 10px;
+    font-size: 11px; line-height: 1.2; max-width: 100%;
+  }
+  .leg-left { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .leg-name { font-weight: 700; color: var(--text); }
+  .leg-val { font-weight: 800; color: var(--text); white-space: nowrap; }
+  .leg-pct { font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .tx-list { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .tx-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 9px; padding: 7px 10px; font-size: 12.5px;
+  }
+  .tx-meta { min-width: 0; flex: 1; }
+  .tx-meta strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+  .tx-meta small { color: var(--muted); font-size: 11px; }
+  .tx-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .badge-total { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .badge-total.car { background: var(--red-soft); color: var(--red); }
+  .badge-total.home { background: var(--purple-soft); color: var(--purple); }
+  @media (max-width: 720px) {
+    .chart-duo { grid-template-columns: 1fr; }
+    .donut-wrap { justify-content: center; }
+  }
+
+  /* GAMING / NEON HUD VIBE */
+  :root {
+    --bg: #050814;
+    --surface: #0d1326;
+    --surface-2: #141d38;
+    --border: rgba(56, 189, 248, 0.22);
+    --text: #f0f9ff;
+    --muted: #8ea4c8;
+    --primary: #0077ff;
+    --primary-soft: rgba(0, 229, 255, 0.16);
+    --neon: #00e5ff;
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.18);
+    --green: #00ff9d;
+    --green-soft: rgba(0, 255, 157, 0.14);
+    --amber: #ffb800;
+    --amber-soft: rgba(255, 184, 0, 0.16);
+    --red: #ff3b6b;
+    --red-soft: rgba(255, 59, 107, 0.16);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.16);
+  }
+  body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(0, 119, 255, 0.18), transparent 34%),
+      radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.14), transparent 32%),
+      radial-gradient(circle at 50% 95%, rgba(0, 229, 255, 0.10), transparent 36%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  [data-theme="light"] body {
+    background: var(--bg);
+  }
+  .topbar {
+    background: rgba(9, 14, 30, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    box-shadow: 0 4px 20px rgba(0, 119, 255, 0.18);
+  }
+  .plate {
+    background: linear-gradient(135deg, #ffe600, #ffb800);
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.45);
+  }
+  .card {
+    background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0)) , var(--surface);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(0, 229, 255, 0.14);
+  }
+  .card-title {
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-size: 12.5px;
+    color: var(--blue);
+  }
+  .hero-net {
+    background: linear-gradient(135deg, #00317a 0%, #0066ff 55%, #7c3aed 100%);
+    border: 1px solid rgba(0, 229, 255, 0.45);
+    box-shadow: 0 0 28px rgba(0, 102, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.28);
+  }
+  .kpi {
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0077ff, #00c2ff);
+    box-shadow: 0 0 14px rgba(0, 194, 255, 0.35);
+    color: #031326;
+    font-weight: 800;
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+  }
+  .bottom-nav {
+    background: rgba(9, 14, 30, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: none;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+  }
+  .nav-btn.active {
+    background: linear-gradient(135deg, rgba(0,119,255,0.28), rgba(0,229,255,0.16));
+    border: 1px solid rgba(0, 229, 255, 0.42);
+    color: #00e5ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+  }
+  /* Data Table */
+  .table-wrap { overflow-x: auto; }
+  .data-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+  }
+  .data-table th {
+    text-align: left; font-size: 10.5px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--neon); padding: 10px 12px;
+    background: rgba(0, 119, 255, 0.14);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.28);
+    white-space: nowrap;
+  }
+  .data-table th.num, .data-table td.num {
+    text-align: right; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 13.5px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    vertical-align: middle;
+  }
+  .data-table td.item-col { text-align: left; white-space: nowrap; }
+  .data-table .op {
+    display: inline-block; width: 16px; text-align: center;
+    color: var(--muted); font-weight: 800; margin-right: 4px;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr.total-row td {
+    background: rgba(0, 229, 255, 0.08);
+    font-weight: 900; font-size: 13.5px;
+    border-top: 1px solid rgba(0, 229, 255, 0.35);
+    border-bottom: none;
+  }
+  .data-table tr.sub-row td {
+    font-size: 13.5px; color: var(--muted);
+    background: rgba(255,255,255,0.02);
+  }
+  .pct-pill {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  [data-theme="light"] .card { box-shadow: 0 4px 12px rgba(15,23,42,0.08); background: var(--surface); }
+  [data-theme="light"] .topbar, [data-theme="light"] .bottom-nav { background: var(--surface); border-color: var(--border); }
+  [data-theme="light"] .data-table th { color: #0056d6; background: #eff6ff; border-color: #bfdbfe; }
+  body.printing-pdf > *:not(#pdfPrintArea) { display: none !important; }
+  body.printing-pdf #pdfPrintArea {
+    display: block !important;
+    background: #ffffff !important; color: #0f172a !important;
+    padding: 18px 22px; font-family: system-ui, -apple-system, sans-serif;
+  }
+  .pdf-h { border-bottom: 2px solid #0056d6; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .pdf-h h1 { font-size: 20px; font-weight: 900; color: #0f172a; margin: 0; }
+  .pdf-h small { font-size: 11px; color: #475569; }
+  .pdf-sec { margin-top: 16px; }
+  .pdf-sec h2 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #0056d6; margin-bottom: 6px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .pdf-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 8px; }
+  .pdf-tbl th { background: #eff6ff; color: #0f172a; text-align: left; padding: 6px 8px; border: 1px solid #cbd5e1; font-weight: 700; }
+  .pdf-tbl td { padding: 6px 8px; border: 1px solid #cbd5e1; color: #0f172a; }
+  .pdf-tbl .num { text-align: right; white-space: nowrap; }
+  .pdf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+  .pdf-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; }
+  .pdf-box small { display: block; font-size: 10px; color: #475569; font-weight: 700; }
+  .pdf-box strong { font-size: 14px; color: #0f172a; }
+  @media print {
+    body.printing-pdf > *:not(#pdfPrintArea) { display: none !important; }
+    body.printing-pdf #pdfPrintArea { display: block !important; padding: 0; }
+  }
+
+  /* Slide-out Sidebar Drawer */
+  .menu-btn {
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    background: var(--surface-2); color: var(--text);
+    width: 38px; height: 38px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0; font-size: 18px; line-height: 1;
+    transition: transform 0.12s ease, border-color 0.14s ease;
+  }
+  .menu-btn:active { transform: scale(0.95); }
+  .side-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(2, 6, 23, 0.68);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .side-backdrop.open { opacity: 1; pointer-events: auto; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 55;
+    width: 256px; max-width: 82vw;
+    background: linear-gradient(180deg, #0b1328 0%, #070b18 100%);
+    border-right: 1px solid rgba(0, 229, 255, 0.32);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.6);
+    display: flex; flex-direction: column;
+    padding: 16px 12px;
+    transform: translateX(-105%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-theme="light"] .sidebar {
+    background: var(--surface); border-right-color: var(--border);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .side-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 6px 14px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .side-head strong { font-size: 15px; font-weight: 900; color: var(--text); }
+  .side-nav { display: flex; flex-direction: column; gap: 7px; }
+  .side-nav .nav-btn {
+    flex-direction: row; justify-content: flex-start;
+    padding: 12px 14px; font-size: 14px; gap: 12px;
+    border-radius: 11px; border: 1px solid transparent;
+    width: 100%;
+  }
+  .side-nav .nav-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+  @media (min-width: 960px) {
+    .menu-btn { display: none; }
+    .side-backdrop { display: none !important; }
+    .sidebar { transform: translateX(0); z-index: 25; padding-top: 78px; }
+    .container { margin-left: 266px; max-width: calc(100% - 280px); }
+    .topbar { z-index: 35; }
+  }
+
+  /* FANCY 3D NEON BUTTONS & POLISH */
+  .btn {
+    position: relative; overflow: hidden;
+    border-radius: 11px;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.38);
+    letter-spacing: 0.25px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, filter 0.15s ease;
+  }
+  .btn::before {
+    content: ""; position: absolute; inset: 0 0 50% 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn:active {
+    transform: translateY(2px) scale(0.98);
+    border-bottom-width: 1px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #0066ff 0%, #00c8ff 100%);
+    color: #021429; border-bottom-color: #003e9c;
+    box-shadow: 0 6px 18px rgba(0, 174, 255, 0.42), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #059669 0%, #00e68a 100%);
+    color: #022619; border-bottom-color: #046c4e;
+    box-shadow: 0 6px 16px rgba(0, 230, 138, 0.32), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .btn-red {
+    background: linear-gradient(135deg, #dc2626 0%, #ff3b6b 100%);
+    color: #fff; border-bottom-color: #991b1b;
+    box-shadow: 0 6px 16px rgba(255, 59, 107, 0.34), inset 0 1px 0 rgba(255,255,255,0.32);
+  }
+  .btn-purple {
+    background: linear-gradient(135deg, #7c3aed 0%, #c084fc 100%);
+    color: #fff; border-bottom-color: #5b21b6;
+    box-shadow: 0 6px 16px rgba(192, 132, 252, 0.32), inset 0 1px 0 rgba(255,255,255,0.32);
+  }
+  .btn-outline {
+    background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)), var(--surface-2);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    border-bottom: 3px solid rgba(2, 6, 23, 0.55);
+  }
+  [data-theme="light"] .btn-outline {
+    background: linear-gradient(180deg, #ffffff, #f1f5f9);
+    border-color: #cbd5e1; border-bottom-color: #94a3b8;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #fff;
+  }
+  .menu-btn, .theme-btn {
+    border: 1px solid rgba(0, 229, 255, 0.38);
+    border-bottom: 3px solid rgba(0, 0, 0, 0.5);
+    background: linear-gradient(155deg, rgba(0, 119, 255, 0.22), rgba(20, 29, 56, 0.92));
+    box-shadow: 0 4px 12px rgba(0, 119, 255, 0.24), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .side-nav .nav-btn {
+    position: relative;
+    transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+  .side-nav .nav-btn.active {
+    background: linear-gradient(135deg, rgba(0,119,255,0.34), rgba(0,229,255,0.16));
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-left: 4px solid #00e5ff;
+    color: #00e5ff;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.25), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .seg-btn.active {
+    background: linear-gradient(135deg, #0066ff, #00c8ff);
+    color: #021429;
+    box-shadow: 0 4px 12px rgba(0, 200, 255, 0.35);
+  }
+
+  /* GLOWING EXPENSE DOTS ON DATE CARDS */
+  .exp-dots-bar {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px;
+  }
+  .exp-dot-chip {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 9.5px; font-weight: 800; line-height: 1;
+    padding: 2px 5px; border-radius: 99px;
+    background: rgba(2, 6, 23, 0.45);
+    border: 1px solid rgba(255,255,255,0.08);
+    white-space: nowrap;
+  }
+  [data-theme="light"] .exp-dot-chip { background: rgba(255,255,255,0.85); border-color: rgba(15,23,42,0.12); }
+  .exp-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+  .exp-dot.car { background: #ff3b6b; box-shadow: 0 0 7px rgba(255, 59, 107, 0.9); }
+  .exp-dot.self { background: #c084fc; box-shadow: 0 0 7px rgba(192, 132, 252, 0.9); }
+  .exp-dot.other { background: #ffb800; box-shadow: 0 0 7px rgba(255, 184, 0, 0.9); }
+  .stat-pill {
+    box-shadow: 0 6px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.12);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+  }
+
+  .cal-title-wrap {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cal-car-thumb {
+    width: 62px; height: 42px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1.5px solid rgba(0, 229, 255, 0.55);
+    box-shadow: 0 0 14px rgba(0, 174, 255, 0.35), 0 4px 10px rgba(0,0,0,0.45);
+    flex-shrink: 0;
+  }
+
+  /* PREMIUM REFINED POLISH */
+  .card {
+    border-radius: 16px;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  }
+  .data-table td { padding: 10px 12px; }
+  .data-table th { letter-spacing: 0.8px; font-size: 10px; }
+  .kpi { border-radius: 14px; }
+  .pct-pill {
+    font-size: 10.5px; padding: 2px 8px;
+    background: rgba(15, 23, 42, 0.55);
+    border-color: rgba(56, 189, 248, 0.28);
+  }
+
+  /* SINGLE-LINE COMPACT LEGEND */
+  .legend {
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
+    gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 11px; margin-bottom: 10px;
+    font-size: 10px; font-weight: 800; color: var(--muted);
+    scrollbar-width: none;
+  }
+  .legend::-webkit-scrollbar { display: none; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+  .legend .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  /* SHIFT MINI-TAG ON DATE CARD */
+  .day-badges { display: inline-flex; align-items: center; gap: 3px; flex-wrap: nowrap; }
+  .shift-chip {
+    font-size: 9px; font-weight: 900; padding: 2px 5px; border-radius: 6px;
+    letter-spacing: 0.2px; white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .shift-chip.day, .shift-chip.night, .shift-chip.full, .shift-chip.same {
+    background: rgba(0, 229, 255, 0.18);
+    color: #e0f7ff;
+    border-color: rgba(0, 229, 255, 0.52);
+  }
+  [data-theme="light"] .shift-chip.day,
+  [data-theme="light"] .shift-chip.night,
+  [data-theme="light"] .shift-chip.full,
+  [data-theme="light"] .shift-chip.same {
+    background: rgba(0, 102, 255, 0.12);
+    color: #0e7490;
+    border-color: rgba(0, 102, 255, 0.35);
+  }
+
+  /* BEAUTIFUL LARGER CIRCULAR 3D DATE CARDS */
+  .cal-grid {
+    gap: 11px;
+  }
+  .day-card {
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1;
+    min-height: 108px;
+    padding: 12px 10px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    background: radial-gradient(circle at 32% 24%, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 48%, rgba(2,6,23,0.45) 100%), var(--surface);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 2px 3px rgba(255,255,255,0.16), inset 0 -4px 8px rgba(0,0,0,0.32);
+  }
+  .day-card::before {
+    height: 46%;
+    border-radius: 50% 50% 0 0;
+    background: radial-gradient(ellipse at 50% 15%, rgba(255,255,255,0.16), transparent 70%);
+  }
+  .day-card:hover {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.55), 0 0 18px rgba(0,229,255,0.42), inset 0 2px 4px rgba(255,255,255,0.28);
+  }
+  .day-card.finished {
+    box-shadow: 0 10px 22px rgba(37,99,235,0.36), 0 0 0 1px rgba(96,165,250,0.5), inset 0 2px 4px rgba(255,255,255,0.22);
+  }
+  .day-card.active-trip {
+    box-shadow: 0 10px 24px rgba(245,158,11,0.42), 0 0 0 2px rgba(251,191,36,0.75), inset 0 2px 4px rgba(255,255,255,0.25);
+  }
+  .day-card.upcoming {
+    box-shadow: 0 10px 22px rgba(34,197,94,0.36), 0 0 0 1px rgba(74,222,128,0.55), inset 0 2px 4px rgba(255,255,255,0.22);
+  }
+  .day-top {
+    flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%;
+  }
+  .day-num-wrap { align-items: center; }
+  .day-num { font-size: 22px; line-height: 1; }
+  .day-wk { font-size: 9.5px; letter-spacing: 0.7px; margin-top: 2px; }
+  .day-badges { justify-content: center; margin-top: 1px; }
+  .day-info { width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 2px; }
+  .day-agent { font-size: 10.5px; max-width: 82%; margin-bottom: 1px; }
+  .exp-dots-bar { justify-content: center; margin-top: 2px; gap: 3px; }
+  .exp-dot-chip { font-size: 8.5px; padding: 1.5px 4px; }
+  @media (max-width: 679px) {
+    .cal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 12px !important; }
+    .day-card { min-height: 112px; padding: 10px 8px; }
+    .day-num { font-size: 24px; }
+    .day-wk { font-size: 10px; }
+    .day-agent { font-size: 11px; }
+  }
+
+  /* CLEAN INNER FIT FOR CIRCULAR DATE CARDS */
+  .day-card {
+    padding: 10px 8px !important;
+    overflow: hidden;
+  }
+  .day-top { gap: 2px; }
+  .day-num { font-size: 19px !important; line-height: 1 !important; }
+  .day-wk { font-size: 8.5px !important; letter-spacing: 0.6px; margin-top: 1px !important; }
+  .shift-chip { font-size: 8.5px !important; padding: 1.5px 5px !important; }
+  .day-agent { font-size: 9.5px !important; max-width: 78%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0 0 !important; }
+  .exp-dots-bar { gap: 3px !important; margin-top: 2px !important; max-width: 82%; justify-content: center; flex-wrap: wrap; }
+  .exp-dot-chip { font-size: 7.5px !important; padding: 1px 4px !important; gap: 2px !important; }
+  .exp-dot { width: 5.5px !important; height: 5.5px !important; }
+  .day-card { min-height: 126px !important; padding: 10px 8px !important; }
+  .day-paid-row { display: flex; justify-content: center; align-items: center; gap: 3px; margin-top: 2px; }
+  /* Uniform compact pills for Agent, D/N/24, and Paid Check */
+  .day-agent {
+    height: 17px !important; line-height: 17px !important;
+    padding: 0 6px !important; border-radius: 5px !important;
+    font-size: 9px !important; font-weight: 800 !important;
+    max-width: 88% !important; margin: 1px 0 0 !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+  }
+  .shift-chip {
+    height: 17px !important; line-height: 17px !important;
+    min-width: 24px !important; padding: 0 5px !important;
+    border-radius: 5px !important; font-size: 9px !important; font-weight: 800 !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+  }
+  .paid-box {
+    width: 17px !important; height: 17px !important;
+    border-radius: 5px !important; font-size: 10px !important;
+  }
+  @media (max-width: 679px) {
+    .cal-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+    .day-card { min-height: 118px !important; width: 100% !important; max-width: none !important; padding: 9px 6px !important; }
+    .day-num { font-size: 18px !important; }
+    .day-wk { font-size: 8.5px !important; }
+    .day-agent { height: 16px !important; line-height: 16px !important; font-size: 8.5px !important; padding: 0 5px !important; }
+    .shift-chip { height: 16px !important; line-height: 16px !important; font-size: 8.5px !important; min-width: 22px !important; padding: 0 4px !important; }
+    .paid-box { width: 16px !important; height: 16px !important; font-size: 9.5px !important; }
+    .exp-dot-chip { font-size: 7.5px !important; padding: 1px 4px !important; }
+  }
+
+  /* SINGLE NEON RUNNING LIGHT SPOT FOR TODAY'S DATE */
+  @keyframes liveRingSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .day-card.today {
+    overflow: visible !important;
+    z-index: 4;
+    border-color: rgba(0,229,255,0.45) !important;
+    box-shadow: 0 0 16px rgba(0,229,255,0.22), 0 8px 18px rgba(0,0,0,0.36);
+  }
+  .day-card.today .day-num {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px rgba(0,229,255,0.55);
+  }
+  .day-card.today .day-wk {
+    color: #00e5ff !important;
+  }
+  .live-today-ring {
+    position: absolute;
+    inset: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    pointer-events: none;
+    z-index: 5;
+    overflow: visible;
+    animation: liveRingSpin 3.2s linear infinite;
+    filter: drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 12px rgba(0,229,255,0.85));
+  }
+
+  /* EXACT EQUAL 3-PER-ROW CIRCULAR CALENDAR CARDS */
+  .cal-grid:not(.single-day-grid) {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+    justify-items: center !important;
+  }
+  .day-card {
+    position: relative !important;
+    border-radius: 50% !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    max-width: 132px !important;
+    padding: 12% 9% 11% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .pending-star {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: 17px;
+    height: 17px;
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 1.5px 2px rgba(0,0,0,0.65)) drop-shadow(0 0 5px rgba(255,215,0,0.65));
+  }
+  .pending-star svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .day-card.big-single .pending-star {
+    top: 13%;
+    right: 13%;
+    width: 28px;
+    height: 28px;
+  }
+  .day-card .day-num-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    line-height: 1 !important;
+  }
+  .day-card .day-num {
+    font-size: 24px !important;
+    line-height: 1 !important;
+    font-weight: 900 !important;
+  }
+  .day-card .day-wk {
+    font-size: 8.5px !important;
+    letter-spacing: 0.6px !important;
+    margin-top: 2px !important;
+  }
+  .day-card .day-info {
+    width: 100%;
+    flex: 0 1 auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px !important;
+    margin-top: 2px !important;
+  }
+  .day-card .day-agent {
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.15 !important;
+    max-width: 88% !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    margin-top: 1px !important;
+  }
+  .day-card .day-badges {
+    margin-top: 0 !important;
+    gap: 2px !important;
+  }
+  .day-card .shift-chip {
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    padding: 0 7px !important;
+    border-radius: 999px !important;
+  }
+  .day-card .exp-dots-bar {
+    margin-top: 2px !important;
+    padding-bottom: 0 !important;
+    gap: 2px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    max-width: 86% !important;
+  }
+  .day-card .exp-dot-chip {
+    font-size: 8.5px !important;
+    padding: 1px 4px !important;
+  }
+  .day-card.today {
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: 2px solid rgba(0, 229, 255, 0.85) !important;
+    box-shadow: 0 0 14px rgba(0, 229, 255, 0.35), 0 8px 18px rgba(0,0,0,0.36) !important;
+  }
+  .cal-grid.single-day-grid {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  .cal-single-wrap {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    padding: 20px 0 26px !important;
+  }
+  .day-card.big-single {
+    border-radius: 50% !important;
+    width: 240px !important;
+    max-width: 240px !important;
+    height: 240px !important;
+    min-height: 240px !important;
+    max-height: 240px !important;
+    padding: 22px 18px !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    margin: 0 auto !important;
+  }
+  .day-card.big-single .day-num { font-size: 62px !important; line-height: 1 !important; }
+  .day-card.big-single .day-wk { font-size: 12.5px !important; letter-spacing: 1.4px !important; }
+  .day-card.big-single .day-agent { height: auto !important; line-height: 1.2 !important; font-size: 13px !important; padding: 0 10px !important; }
+  .day-card.big-single .shift-chip { height: 22px !important; line-height: 22px !important; font-size: 11.5px !important; padding: 0 10px !important; }
+  .day-card.big-single .paid-box { width: 20px !important; height: 20px !important; font-size: 12px !important; }
+  .day-card.big-single .exp-dot-chip { font-size: 10px !important; padding: 2px 7px !important; }
+  .live-today-ring {
+    position: absolute !important;
+    inset: -2px !important;
+    width: calc(100% + 4px) !important;
+    height: calc(100% + 4px) !important;
+    pointer-events: none !important;
+    z-index: 5 !important;
+    animation: none !important;
+    filter: drop-shadow(0 0 6px #00e5ff) drop-shadow(0 0 14px rgba(0,229,255,0.95)) !important;
+  }
+  .day-card.today {
+    border-color: rgba(0, 229, 255, 0.35) !important;
+    border-width: 1.5px !important;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.22), 0 8px 18px rgba(0,0,0,0.36) !important;
+  }
+  @keyframes neonSpotOrbit {
+    0%   { offset-distance: 0%; }
+    100% { offset-distance: 100%; }
+  }
+  .cal-grid {
+    display: grid !important;
+    grid-auto-rows: 1fr !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+  @media (max-width: 679px) {
+    .cal-grid:not(.single-day-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+    .day-card:not(.big-single) {
+      border-radius: 50% !important;
+      aspect-ratio: 1 / 1 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      width: 100% !important;
+      max-width: 132px !important;
+      padding: 12% 8% 10% !important;
+      overflow: hidden !important;
+      justify-content: center !important;
+    }
+    .day-card.today:not(.big-single) { border-radius: 50% !important; overflow: hidden !important; }
+    .day-card:not(.big-single) .day-num { font-size: 24px !important; font-weight: 900 !important; line-height: 1 !important; letter-spacing: -0.5px; }
+    .day-card:not(.big-single) .day-wk { font-size: 8.5px !important; margin-top: 2px !important; }
+    .day-card:not(.big-single) .day-info { gap: 2px !important; margin-top: 2px !important; }
+    .day-card:not(.big-single) .day-agent { height: auto !important; line-height: 1.15 !important; font-size: 10px !important; padding: 0 4px !important; }
+    .day-card:not(.big-single) .shift-chip { height: 16px !important; line-height: 16px !important; font-size: 9px !important; min-width: 22px !important; padding: 0 6px !important; border-radius: 999px !important; }
+    .day-card:not(.big-single) .exp-dots-bar { margin-top: 2px !important; gap: 2px !important; }
+    .day-card:not(.big-single) .exp-dot-chip { font-size: 8px !important; padding: 1px 4px !important; }
+  }
+
+  /* UNIFORM PROFESSIONAL FORM INPUTS (fixes oversized iOS date box) */
+  input[type="text"], input[type="number"], input[type="date"], select {
+    height: 44px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 12px !important;
+    font-size: 14px !important;
+    line-height: 44px !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+    display: block !important;
+  }
+  input[type="date"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    text-align: left !important;
+    color-scheme: dark;
+  }
+  [data-theme="light"] input[type="date"] {
+    color-scheme: light;
+  }
+  .field { min-width: 0; overflow: hidden; }
+  .modal-body { overflow-x: hidden; }
+  .trip-inline-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    max-width: 96%;
+    line-height: 1.1;
+  }
+  .trip-ag-name {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 56px;
+  }
+  .inline-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.65)) drop-shadow(0 0 3px rgba(255,215,0,0.6));
+  }
+  .inline-star svg { width: 100%; height: 100%; display: block; }
+  .day-card.big-single .trip-inline-row { gap: 6px; margin-top: 2px; }
+  .day-card.big-single .trip-ag-name { font-size: 14px; max-width: 120px; }
+  .day-card.big-single .inline-star { width: 18px; height: 18px; }
+  /* DATE-WISE ALIGNED LIST VIEW */
+  #calGrid.cal-list-mode {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  .dlist-head {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 62px 72px;
+    gap: 8px;
+    align-items: center;
+    padding: 0 10px 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dlist-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 62px 72px;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    border-left-width: 3px;
+    background: var(--card);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.1s ease, background 0.15s ease;
+  }
+  .dlist-row:active { transform: scale(0.99); }
+  .dlist-row.is-empty {
+    padding: 7px 10px;
+    opacity: 0.78;
+    border-left-color: rgba(148,163,184,0.32);
+  }
+  .dlist-row.is-done { border-left-color: #3b82f6; }
+  .dlist-row.is-next { border-left-color: #34d399; }
+  .dlist-row.is-today {
+    border-left-color: #00e5ff;
+    border-color: rgba(0,229,255,0.48);
+    box-shadow: 0 0 10px rgba(0,229,255,0.16);
+    opacity: 1;
+  }
+  .dlist-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+  }
+  .dlist-date strong {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .dlist-row.is-today .dlist-date strong { color: #00e5ff; }
+  .dlist-date span {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .dlist-mid {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dlist-top-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .dlist-agent {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dlist-mid .shift-chip {
+    height: 17px !important;
+    line-height: 17px !important;
+    font-size: 9.5px !important;
+    padding: 0 7px !important;
+    border-radius: 6px !important;
+    flex-shrink: 0;
+  }
+  .dlist-dest {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dlist-empty-txt {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .dlist-exps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .dlist-exps .exp-dot-chip {
+    font-size: 9px !important;
+    padding: 1px 5px !important;
+  }
+  .dlist-rent {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dlist-row.is-empty .dlist-rent {
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .dlist-act {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .dlist-recv-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 68px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    border-radius: 999px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap;
+  }
+  .dlist-paid-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 68px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    box-sizing: border-box !important;
+    color: #34d399;
+    background: rgba(52,211,153,0.14);
+    border: 1px solid rgba(52,211,153,0.35);
+    white-space: nowrap;
+  }
+  .dlist-add-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    border: 1px dashed rgba(148,163,184,0.35);
+  }
+  .bento-avail { padding: 20px 18px !important; }
+  .bento-avail-val { font-size: 33px !important; }
+  /* AGGRESSIVE RPM TACHOMETER CARDS ON CALENDAR */
+  #calStats {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-bottom: 10px !important;
+  }
+  .rpm-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 38%, rgba(10,16,32,0.68) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 20px;
+    padding: 10px 8px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      inset 0 1.5px 0 rgba(255,255,255,0.44),
+      inset 0 -1px 0 rgba(0,229,255,0.14),
+      inset 0 0 22px rgba(255,255,255,0.05),
+      0 10px 26px rgba(0,0,0,0.38);
+  }
+  .rpm-card::before {
+    content: "";
+    position: absolute;
+    top: -35%;
+    left: -25%;
+    width: 110%;
+    height: 70%;
+    transform: rotate(-22deg);
+    background: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.03) 65%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .rpm-card svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 142px;
+    height: auto;
+    display: block;
+  }
+  .rpm-readout {
+    position: relative;
+    z-index: 1;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.3px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    text-shadow: 0 0 12px rgba(0,0,0,0.45);
+  }
+  .rpm-label {
+    position: relative;
+    z-index: 1;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    color: rgba(226,232,240,0.78);
+    margin-top: 2px;
+  }
+  body.light .rpm-card {
+    background: linear-gradient(155deg, rgba(255,255,255,0.85) 0%, rgba(226,232,240,0.55) 45%, rgba(15,23,42,0.78) 100%);
+    border-color: rgba(255,255,255,0.65);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <button class="menu-btn" id="menuToggleBtn" aria-label="Open menu">☰</button>
+    <span class="plate" id="topPlate">DLF 087</span>
+    <div>
+      <h1 id="topBiz">Hamza</h1>
+      <p id="topSub">Civic X</p>
+    </div>
+  </div>
+  <button class="theme-btn" id="themeToggle" aria-label="Toggle theme" style="font-size:16px;padding:7px 11px;">☀️</button>
+</header>
+
+<!-- SIDEBAR DRAWER -->
+<div class="side-backdrop" id="sideBackdrop"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="side-head">
+    <strong>Menu</strong>
+    <button class="btn btn-outline btn-sm" id="sideCloseBtn">✕</button>
+  </div>
+  <nav class="side-nav">
+    
+  <button class="nav-btn active" data-page="breakdown">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
+    Dashboard
+  </button>
+  <button class="nav-btn" data-page="calendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    Calendar
+  </button>
+  <button class="nav-btn" data-page="transactions">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
+    Transactions
+  </button>
+  <button class="nav-btn" data-page="agents">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.5c3 .5 5.5 2.5 5.5 5.5"/></svg>
+    Claims
+  </button>
+  <button class="nav-btn" data-page="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    Settings
+  </button>
+  </nav>
+</aside>
+
+<main class="container">
+  <!-- PAGE 1: CALENDAR -->
+  <section class="page" id="page-calendar">
+    <div class="cal-head">
+      <div class="cal-title-wrap">
+        <img class="cal-car-thumb" src="data:image/jpeg;base64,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" alt="Civic X">
+        <div class="cal-title" id="calTitle">December 2026</div>
+      </div>
+      <div class="cal-nav">
+        <button class="btn btn-outline btn-sm" id="calPrev" aria-label="Previous month" style="min-width:34px;font-size:16px;">‹</button>
+        <button class="btn btn-outline btn-sm" id="calToday" title="Today card" style="min-width:38px;font-weight:900;">--</button>
+        <button class="btn btn-outline btn-sm cal-mode-active" id="calMonthBtn" title="Monthly calendar" style="font-size:11.5px;font-weight:800;padding:6px 9px;">Month</button>
+        <button class="btn btn-outline btn-sm" id="calNext" aria-label="Next month" style="min-width:34px;font-size:16px;">›</button>
+      </div>
+    </div>
+
+    <div class="stats-row" id="calStats"></div>
+    <div class="stats-row" id="calAgents" style="margin-top:-4px;"></div>
+
+    <div class="legend">
+      <span><i class="dot" style="background:#3b82f6"></i>Done</span>
+      <span><i class="dot" style="background:#f59e0b"></i>Live</span>
+      <span><i class="dot" style="background:#22c55e"></i>Next</span>
+      <span><i class="dot" style="background:#ff3b6b;box-shadow:0 0 5px #ff3b6b;"></i>Car</span>
+      <span><i class="dot" style="background:#c084fc;box-shadow:0 0 5px #c084fc;"></i>Self</span>
+      <span><i class="dot" style="background:#ffb800;box-shadow:0 0 5px #ffb800;"></i>Other</span>
+    </div>
+
+    <div class="weekdays">
+      <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </section>
+
+  <!-- PAGE 2: BREAKDOWN -->
+  <section class="page active" id="page-breakdown">
+    <div class="seg-tabs">
+      <button class="seg-btn active" data-scope="month" id="scopeMonthBtn">Selected Month</button>
+      <button class="seg-btn" data-scope="custom" id="scopeCustomBtn">Custom Dates</button>
+    </div>
+
+    <div id="bdHero"></div>
+    <div id="bdCircles"></div>
+
+  </section>
+
+  <!-- PAGE 3: TRANSACTIONS -->
+  <section class="page" id="page-transactions">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;" id="txTabs">
+      <button class="btn btn-sm tx-tab active" data-tx-tab="self">👤 Self</button>
+      <button class="btn btn-sm tx-tab" data-tx-tab="car">🚗 Car</button>
+      <button class="btn btn-sm tx-tab" data-tx-tab="KK">🧑‍💼 KK</button>
+      <button class="btn btn-sm tx-tab" data-tx-tab="Sikander">🧑‍💼 Sikander</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span id="txCardTitle">Self</span>
+        <span class="badge-total home" id="txCardTotal">0</span>
+      </div>
+      <div id="txListBody"></div>
+    </div>
+  </section>
+
+    <!-- PAGE 3: AGENTS & PENDING MAINTENANCE -->
+  <section class="page" id="page-agents">
+    <div class="kpi-grid" id="agSummaryGrid"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Pending Maintenance</span>
+        <span class="badge-total car" id="maintCountBadge">0 Open</span>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Booking Date *</label>
+        <input type="date" id="mClaimDate">
+      </div>
+      <div class="field" id="mShiftWrap" style="margin-bottom:8px;display:none;">
+        <label>Shift *</label>
+        <select id="mShift"></select>
+      </div>
+      <div class="row-2" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:0;">
+          <label>Agent</label>
+          <input type="text" id="mAutoAgent" readonly tabindex="-1" placeholder="—" style="opacity:0.85;font-weight:800;color:var(--blue);cursor:not-allowed;background:rgba(0,119,255,0.10);">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Amount (Rs.)</label>
+          <input type="number" id="mAmount" min="0" placeholder="Optional">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Note *</label>
+        <input type="text" id="mNote" placeholder="Enter note">
+      </div>
+      <button class="btn btn-primary btn-sm btn-block" id="addMaintBtn">➕ Add Maintenance</button>
+      <div id="maintList" style="margin-top:12px;"></div>
+    </div>
+
+
+  </section>
+
+<!-- PAGE 4: SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="card">
+      <div class="card-title"><span>Business &amp; Car Settings</span></div>
+      <div class="row-2">
+        <div class="field"><label>Business Name</label><input type="text" id="setBiz"></div>
+        <div class="field"><label>Car Name / Subtitle</label><input type="text" id="setCar"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Car Plate Number</label><input type="text" id="setPlate"></div>
+        <div class="field"><label>Commission (%)</label><input type="number" id="setComm" min="0" max="100"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="saveSettingsBtn">💾 Save Settings</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Backup &amp; Data</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary btn-block" id="exportImgBtn">📄 Download Data (PDF)</button>
+        <button class="btn btn-outline btn-block" id="exportJsonBtn">💾 Backup JSON</button>
+        <label class="btn btn-outline btn-block" style="cursor:pointer;">
+          Import / Restore JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+        </label>
+        <button class="btn btn-outline btn-block" id="resetDemoBtn">🔄 Reset Demo</button>
+        <button class="btn btn-red btn-block" id="clearAllBtn">🗑️ Clear Data</button>
+      </div>
+      <div class="confirm-bar" id="dataConfirmBar">
+        <span id="dataConfirmText">Are you sure?</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-sm" id="dataConfirmCancel">Cancel</button>
+          <button class="btn btn-red btn-sm" id="dataConfirmYes">Yes</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+<!-- MODAL: DAY HISTORY & ALL ACTIONS -->
+<div class="modal-bg" id="dayModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="dayModalTitle">Date History</h3>
+        <div style="font-size:11.5px;color:var(--muted);" id="dayModalSub"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" data-close="dayModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body" id="dayModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT BOOKING -->
+<div class="modal-bg" id="bookingModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="bookingModalTitle">Add Booking</h3>
+      <button class="btn btn-outline btn-sm" data-close="bookingModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <form id="bookingForm">
+      <div class="modal-body">
+        <input type="hidden" id="bId">
+        <input type="hidden" id="bDate">
+        <label style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 11px;margin-bottom:10px;font-size:12.5px;font-weight:700;cursor:pointer;">
+          <span>Multiple Days Booking (e.g. 2–6)</span>
+          <input type="checkbox" id="bMultiDay" style="width:17px;height:17px;accent-color:var(--primary);cursor:pointer;">
+        </label>
+        <div class="field" id="bEndDateWrap" style="display:none;">
+          <label>End Date (Till when is the car booked?) *</label>
+          <input type="date" id="bEndDate">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Agent Name *</label>
+            <select id="bAgent" required>
+              <option value="KK">KK</option>
+              <option value="Sikander">Sikander</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Shift *</label>
+            <select id="bShift" required>
+              <option value="Day Shift (12h)">Day Shift (12h)</option>
+              <option value="Night Shift (12h)">Night Shift (12h)</option>
+              <option value="24 Hours Shift">24 Hours Shift</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Rent Rate (Rs.) *</label><input type="number" id="bRent" min="0" required></div>
+          <div class="field"><label>Security Deposit (Rs.)</label><input type="number" id="bDeposit" min="0" value="0"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Route / City</label><input type="text" id="bRoute" placeholder="e.g. Lahore Airport"></div>
+          <div class="field"><label>Payment Received</label><select id="bReceived"><option value="no">No</option><option value="yes">Yes</option></select></div>
+        </div>
+        <div class="field"><label>Notes</label><input type="text" id="bNotes" placeholder="Optional note..."></div>
+        <div class="card" style="margin-bottom:0;background:var(--surface-2);padding:10px 12px;" id="bLiveCalc"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-red btn-sm" id="bDeleteBtn" style="margin-right:auto;display:none;" aria-label="Delete">🗑️</button>
+        <button type="button" class="btn btn-outline" data-close="bookingModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD / EDIT EXPENSE (CAR, SELF, OR OTHER) -->
+<div class="modal-bg" id="expenseModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="expenseModalTitle">Add Expense</h3>
+      <button class="btn btn-outline btn-sm" data-close="expenseModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <form id="expenseForm">
+      <div class="modal-body">
+        <input type="hidden" id="eId">
+        <input type="hidden" id="eDate">
+        <div class="row-2">
+          <div class="field">
+            <label>Category *</label>
+            <select id="eType">
+              <option value="car">Car</option>
+              <option value="home">Self</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field" id="eCatWrap">
+            <label>Car Category</label>
+            <select id="eCat">
+              <option>Fuel / Petrol</option>
+              <option>Maintenance / Oil</option>
+              <option>Wash / Cleaning</option>
+              <option>Toll / Chalan</option>
+              <option>Other Expense</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Amount (Rs.) *</label><input type="number" id="eAmount" min="1" required></div>
+        <div class="field"><label id="eNoteLabel">Note / Detail</label><input type="text" id="eNote" placeholder="e.g. Fuel, oil change, personal expense..."></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-red btn-sm" id="eDeleteBtn" style="margin-right:auto;display:none;" aria-label="Delete">🗑️</button>
+        <button type="button" class="btn btn-outline" data-close="expenseModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">💾 Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: TRIP DETAIL CARD & PNG SHARE -->
+<div class="modal-bg" id="cardModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Trip Detail Card</h3>
+      <button class="btn btn-outline btn-sm" data-close="cardModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body" id="cardBody"></div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <button class="btn btn-outline btn-sm" id="cEditBtn" aria-label="Edit Trip">✏️</button>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-outline btn-sm" id="cSavePngBtn">💾 PNG</button>
+        <button class="btn btn-primary btn-sm" id="cShareBtn">📤 Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reportImgModal">
+  <div class="modal" style="max-width:560px;">
+    <div class="modal-head">
+      <h3>Full Report Image</h3>
+      <button class="btn btn-outline btn-sm" data-close="reportImgModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body" id="reportImgBody" style="text-align:center;"></div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <button class="btn btn-outline btn-sm" data-close="reportImgModal" aria-label="Done">✓</button>
+      <button class="btn btn-primary btn-sm" id="reportImgShareBtn">📤 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: AGENT PENDING BOOKINGS -->
+<div class="modal-bg" id="agentPendingModal">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-head">
+      <div>
+        <h3 id="agPendingTitle">Pending</h3>
+        <div style="font-size:12px;color:var(--muted);" id="agPendingSub"></div>
+      </div>
+      <button class="btn btn-outline btn-sm" data-close="agentPendingModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body" id="agPendingBody"></div>
+  </div>
+</div>
+
+<!-- MODAL: EXPENSE RECEIPT (JPG) -->
+<div class="modal-bg" id="expReceiptModal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-head">
+      <h3>Expense Receipt</h3>
+      <button class="btn btn-outline btn-sm" data-close="expReceiptModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body" id="expReceiptBody" style="text-align:center;"></div>
+    <div class="modal-foot" style="justify-content:space-between;">
+      <button class="btn btn-outline btn-sm" id="expRcptSaveBtn">💾 JPG</button>
+      <button class="btn btn-primary btn-sm" id="expRcptShareBtn">📤 Share</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CUSTOM DATE RANGE PICKER -->
+<div class="modal-bg" id="customRangeModal">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-head">
+      <h3>Custom Date Range</h3>
+      <button class="btn btn-outline btn-sm" data-close="customRangeModal" aria-label="Close" style="min-width:34px;padding:5px 9px;">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>From Date *</label>
+        <input type="date" id="crFrom">
+      </div>
+      <div class="field">
+        <label>To Date *</label>
+        <input type="date" id="crTo">
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" data-close="customRangeModal">Cancel</button>
+      <button class="btn btn-primary" id="crApplyBtn">✓ Apply</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'hamza_civicx_3page_v1';
+const THEME_KEY = 'hamza_civicx_theme';
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function addDays(ds, n) {
+  const d = new Date(ds + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function uid() { return 'id_' + Math.random().toString(36).slice(2, 9); }
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+function fmt(n) {
+  const num = Math.round(Number(n) || 0);
+  return num.toLocaleString('en-PK');
+}
+
+function demoData() {
+  const t = todayStr();
+  const ym = t.slice(0, 7);
+  return {
+    settings: { businessName: 'Hamza', carName: 'Civic X', carPlate: 'DLF 087', commissionPct: 20 },
+    bookings: [
+      { id: 'b1', date: addDays(t, -5), agent: 'KK', shift: '24 Hours Shift', rent: 10000, deposit: 0, route: 'Lahore Airport', received: 8000, notes: 'Cleared' },
+      { id: 'b2', date: addDays(t, -2), agent: 'Sikander', shift: 'Day Shift (12h)', rent: 7000, deposit: 0, route: 'Faisalabad', received: 3000, notes: 'Balance pending' },
+      { id: 'b3', date: t, agent: 'KK', shift: 'Night Shift (12h)', rent: 8000, deposit: 5000, route: 'Islamabad', received: 4000, notes: 'Running tonight' },
+      { id: 'b4', date: addDays(t, 3), agent: 'Sikander', shift: '24 Hours Shift', rent: 12000, deposit: 0, route: 'Murree Trip', received: 2000, notes: 'Advance received' }
+    ],
+    expenses: [
+      { id: 'e1', date: addDays(t, -5), type: 'car', category: 'Fuel / Petrol', amount: 3000, note: 'PSO Full Tank' },
+      { id: 'e2', date: addDays(t, -2), type: 'car', category: 'Wash / Cleaning', amount: 800, note: 'Car wash & interior' },
+      { id: 'e3', date: addDays(t, -2), type: 'home', category: 'Self', amount: 4500, note: 'Personal grocery' },
+      { id: 'e4', date: t, type: 'car', category: 'Maintenance / Oil', amount: 5500, note: 'Engine oil change' },
+      { id: 'e5', date: t, type: 'home', category: 'Self', amount: 2000, note: 'Electricity / Utility' }
+    ],
+    maintenance: [
+      { id: 'm1', agent: 'KK', note: 'Front brake pads check', amount: 3500, done: false, date: t },
+      { id: 'm2', agent: 'Sikander', note: 'AC filter cleaning', amount: 1500, done: false, date: t }
+    ]
+  };
+}
+
+let state = loadState();
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedDate = todayStr();
+let bdScope = 'month';
+let currentCardId = null;
+
+function tripEndDate(b) { return (b.endDate && b.endDate >= b.date) ? b.endDate : b.date; }
+function tripDays(b) {
+  const d1 = new Date(b.date + 'T00:00:00');
+  const d2 = new Date(tripEndDate(b) + 'T00:00:00');
+  return Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+}
+function tripCoversDate(b, ds) { return ds >= b.date && ds <= tripEndDate(b); }
+function fmtDate(ds) {
+  if (!ds || typeof ds !== 'string') return ds || '';
+  const m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : ds;
+}
+
+function shiftShortTag(shift, days) {
+  if (days > 1) return ['same', days + 'D'];
+  const sl = String(shift || '').toLowerCase();
+  if (sl.includes('day')) return ['same', 'D'];
+  if (sl.includes('night')) return ['same', 'N'];
+  return ['same', '24'];
+}
+let customFrom = todayStr().slice(0, 8) + '01';
+let customTo = todayStr();
+
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return demoData();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function shiftSortOrder(shift) {
+  const sl = String(shift || '').toLowerCase();
+  if (sl.includes('day')) return 1;
+  if (sl.includes('night')) return 2;
+  return 3;
+}
+
+function resequenceReceiptNumbers(persist = true) {
+  if (!Array.isArray(state.bookings)) return;
+  const oldToNew = {};
+  const sorted = [...state.bookings].sort((a, b) => {
+    const dc = String(a.date || '').localeCompare(String(b.date || ''));
+    if (dc !== 0) return dc;
+    const sc = shiftSortOrder(a.shift) - shiftSortOrder(b.shift);
+    if (sc !== 0) return sc;
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  });
+  let changed = false;
+  sorted.forEach((b, idx) => {
+    const newNo = String(idx + 1).padStart(4, '0');
+    if (b.receiptNo && b.receiptNo !== newNo) oldToNew[b.receiptNo] = newNo;
+    if (b.receiptNo !== newNo) {
+      b.receiptNo = newNo;
+      changed = true;
+    }
+  });
+  // Keep Claims/Maintenance links synced to new chronological receipt numbers
+  if (changed && Array.isArray(state.maintenance)) {
+    state.maintenance.forEach(m => {
+      if (m.bookingId) {
+        const linked = state.bookings.find(x => x.id === m.bookingId);
+        if (linked && m.receiptNo !== linked.receiptNo) m.receiptNo = linked.receiptNo;
+      } else if (m.receiptNo && oldToNew[m.receiptNo]) {
+        m.receiptNo = oldToNew[m.receiptNo];
+      }
+    });
+  }
+  if (changed && persist) saveState();
+}
+
+function ensureReceiptNumbers() {}
+
+function previewReceiptNumberForDate(ds, shift, excludeId) {
+  const temp = state.bookings
+    .filter(b => b.id !== excludeId)
+    .map(b => ({ id: b.id, date: b.date, shift: b.shift }));
+  temp.push({ id: excludeId || 'zzzz_new', date: ds || todayStr(), shift: shift || '24 Hours Shift' });
+  temp.sort((a, b) => {
+    const dc = String(a.date || '').localeCompare(String(b.date || ''));
+    if (dc !== 0) return dc;
+    const sc = shiftSortOrder(a.shift) - shiftSortOrder(b.shift);
+    if (sc !== 0) return sc;
+    return String(a.id || '').localeCompare(String(b.id || ''));
+  });
+  const pos = temp.findIndex(x => x.id === (excludeId || 'zzzz_new'));
+  return String((pos >= 0 ? pos : temp.length - 1) + 1).padStart(4, '0');
+}
+
+function nextReceiptNumber(ds, shift) {
+  return previewReceiptNumberForDate(ds || todayStr(), shift || '24 Hours Shift', null);
+}
+
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 2100);
+}
+
+function calcTrip(b) {
+  const gross = Number(b.rent) || 0;
+  const pct = Number(state.settings.commissionPct ?? 20);
+  const comm = Math.round((gross * pct) / 100);
+  const net = gross - comm;
+  const received = Number(b.received) || 0;
+  const due = Math.max(0, net - received);
+  return { gross, comm, net, received, due };
+}
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const tb = document.getElementById('themeToggle');
+  if (tb) tb.textContent = t === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+}
+applyTheme(localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark');
+document.getElementById('themeToggle').addEventListener('click', () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(btn => {
+  btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+document.querySelectorAll('.modal-bg').forEach(bg => {
+  bg.addEventListener('click', e => { if (e.target === bg) bg.classList.remove('open'); });
+});
+
+function switchPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + page));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+  if (page === 'calendar') renderCalendar();
+  if (page === 'breakdown') renderBreakdown();
+  if (page === 'transactions') renderTransactions();
+  if (page === 'agents') renderAgents();
+  if (page === 'settings') renderSettings();
+}
+
+const sidebarEl = document.getElementById('sidebar');
+const sideBackdrop = document.getElementById('sideBackdrop');
+function openSidebar() { sidebarEl.classList.add('open'); sideBackdrop.classList.add('open'); }
+function closeSidebar() { sidebarEl.classList.remove('open'); sideBackdrop.classList.remove('open'); }
+document.getElementById('menuToggleBtn').addEventListener('click', () => {
+  if (sidebarEl.classList.contains('open')) closeSidebar(); else openSidebar();
+});
+document.getElementById('sideCloseBtn').addEventListener('click', closeSidebar);
+sideBackdrop.addEventListener('click', closeSidebar);
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { switchPage(b.dataset.page); closeSidebar(); }));
+
+function renderHeader() {
+  document.getElementById('topBiz').textContent = state.settings.businessName || 'Hamza';
+  document.getElementById('topSub').textContent = (state.settings.carName || 'Civic X');
+  document.getElementById('topPlate').textContent = state.settings.carPlate || 'DLF 087';
+}
+
+/* PAGE 1: CALENDAR */
+let calViewMode = 'month';
+
+function buildDayListHtml(ds, d, wkLabel, trips, exps, today) {
+  const carSum = exps.filter(e => e.type === 'car').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const homeSum = exps.filter(e => e.type === 'home').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const otherSum = exps.filter(e => e.type === 'other').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const expHtml = (carSum || homeSum || otherSum) ? `<div class="dlist-exps">
+    ${carSum ? `<span class="exp-dot-chip" title="Car Expense"><i class="exp-dot car"></i>${carSum >= 1000 ? Math.round(carSum/1000)+'k' : carSum}</span>` : ''}
+    ${homeSum ? `<span class="exp-dot-chip" title="Self Expense"><i class="exp-dot self"></i>${homeSum >= 1000 ? Math.round(homeSum/1000)+'k' : homeSum}</span>` : ''}
+    ${otherSum ? `<span class="exp-dot-chip" title="Other Expense"><i class="exp-dot other"></i>${otherSum >= 1000 ? Math.round(otherSum/1000)+'k' : otherSum}</span>` : ''}
+  </div>` : '';
+
+  const isToday = ds === today;
+  const stCls = trips.length
+    ? (isToday ? 'is-today' : (ds < today ? 'is-done' : 'is-next'))
+    : (isToday ? 'is-today is-empty' : 'is-empty');
+
+  if (!trips.length) {
+    return `<div class="dlist-row ${stCls}" data-ds="${ds}">
+      <div class="dlist-date"><strong>${String(d).padStart(2, '0')}</strong><span>${wkLabel.toUpperCase()}</span></div>
+      <div class="dlist-mid">
+        <div class="dlist-empty-txt">No booking</div>
+        ${expHtml}
+      </div>
+      <div class="dlist-rent">—</div>
+      <div class="dlist-act"><span class="dlist-add-hint">+</span></div>
+    </div>`;
+  }
+
+  return trips.map((t, idx) => {
+    const [sCls, sTxt] = shiftShortTag(t.shift, tripDays(t));
+    const c = calcTrip(t);
+    const isPend = c.due > 0;
+    const isLast = idx === trips.length - 1;
+    const rowCls = isToday ? 'is-today' : (ds < today ? 'is-done' : 'is-next');
+    return `<div class="dlist-row ${rowCls}" data-ds="${ds}">
+      <div class="dlist-date"><strong>${idx === 0 ? String(d).padStart(2, '0') : '↳'}</strong><span>${idx === 0 ? wkLabel.toUpperCase() : ''}</span></div>
+      <div class="dlist-mid">
+        <div class="dlist-top-line">
+          <span class="dlist-agent">${esc(t.agent)}</span>
+          <span class="shift-chip ${sCls}">${sTxt}</span>
+        </div>
+        <div class="dlist-dest">${esc(t.route || '—')}</div>
+        ${isLast ? expHtml : ''}
+      </div>
+      <div class="dlist-rent">${fmt(isPend ? c.due : c.net)}</div>
+      <div class="dlist-act">
+        ${isPend
+          ? `<button class="btn btn-green btn-sm dlist-recv-btn" data-cal-receive="${t.id}">Receive</button>`
+          : `<span class="dlist-paid-pill">Paid</span>`
+        }
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCalendar() {
+  document.getElementById('calToday').textContent = String(new Date().getDate());
+  document.getElementById('calToday').classList.toggle('cal-mode-active', calViewMode === 'day');
+  document.getElementById('calMonthBtn').classList.toggle('cal-mode-active', calViewMode === 'month');
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calTitle').textContent = monthNames[calMonth] + ' ' + calYear;
+  const ym = calYear + '-' + String(calMonth + 1).padStart(2, '0');
+  const today = todayStr();
+
+  const mTrips = state.bookings.filter(b => b.date.startsWith(ym) || tripEndDate(b).startsWith(ym));
+  const mGross = mTrips.reduce((s, b) => s + Number(b.rent || 0), 0);
+
+  function buildRpmGauge(label, displayVal, pctVal, mainColor, accentColor, gradId) {
+    const cx = 60, cy = 54, r = 40;
+    const startDeg = 140, sweepDeg = 260;
+    const pt = (deg, rad) => {
+      const a = (deg * Math.PI) / 180;
+      return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+    };
+    const arcPath = (a1, a2, rad) => {
+      const [x1, y1] = pt(a1, rad), [x2, y2] = pt(a2, rad);
+      const large = (a2 - a1) > 180 ? 1 : 0;
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rad} ${rad} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+    const frac = Math.max(0.03, Math.min(1, pctVal));
+    const endDeg = startDeg + frac * sweepDeg;
+    const redStart = startDeg + 0.78 * sweepDeg;
+    let ticks = '';
+    const numTicks = 18;
+    for (let i = 0; i <= numTicks; i++) {
+      const deg = startDeg + (i / numTicks) * sweepDeg;
+      const isMajor = i % 3 === 0;
+      const isRed = i / numTicks >= 0.78;
+      const [x1, y1] = pt(deg, isMajor ? r - 10 : r - 6.5);
+      const [x2, y2] = pt(deg, r - 2.5);
+      ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isRed ? '#ff2d55' : (isMajor ? 'rgba(255,255,255,0.88)' : 'rgba(226,232,240,0.42)')}" stroke-width="${isMajor ? 2 : 1.1}" stroke-linecap="round"/>`;
+    }
+    const [nx, ny] = pt(endDeg, r - 11.5);
+    const [bx, by] = pt(endDeg + 180, 8);
+    return `<div class="rpm-card">
+      <svg viewBox="0 0 120 84" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="${mainColor}"/>
+            <stop offset="72%" stop-color="${accentColor}"/>
+            <stop offset="100%" stop-color="#ff2d55"/>
+          </linearGradient>
+          <linearGradient id="${gradId}Glass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.28)"/>
+            <stop offset="45%" stop-color="rgba(255,255,255,0.04)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0.0)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="${cx}" cy="${cy}" r="48" fill="url(#${gradId}Glass)" opacity="0.55"/>
+        <path d="${arcPath(startDeg, startDeg + sweepDeg, r)}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="${arcPath(redStart, startDeg + sweepDeg, r + 5.2)}" fill="none" stroke="#ff2d55" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+        <path d="${arcPath(startDeg, endDeg, r)}" fill="none" stroke="url(#${gradId})" stroke-width="6.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ${mainColor});"/>
+        ${ticks}
+        <line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#ff2d55" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #ff2d55);"/>
+        <circle cx="${cx}" cy="${cy}" r="5.5" fill="rgba(15,23,42,0.9)" stroke="${accentColor}" stroke-width="1.6"/>
+        <circle cx="${cx}" cy="${cy}" r="2" fill="#ffffff"/>
+        <path d="${arcPath(205, 325, 32)}" fill="none" stroke="rgba(255,255,255,0.20)" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <div class="rpm-readout" style="color:${mainColor};">${displayVal}</div>
+      <div class="rpm-label">${label}</div>
+    </div>`;
+  }
+
+  const tripScale = Math.max(15, Math.ceil(mTrips.length / 10) * 10);
+  const revScale = Math.max(100000, Math.ceil(mGross / 50000) * 50000);
+  document.getElementById('calStats').innerHTML =
+    buildRpmGauge('TRIPS', mTrips.length, mTrips.length / tripScale, '#38bdf8', '#00e5ff', 'rpmTripsGrad') +
+    buildRpmGauge('REVENUE', fmt(mGross), mGross / revScale, '#34d399', '#fbbf24', 'rpmRevGrad');
+  const calAgentsEl = document.getElementById('calAgents');
+  if (calAgentsEl) {
+    calAgentsEl.innerHTML = ['KK', 'Sikander'].map(ag => {
+      const aTrips = mTrips.filter(b => b.agent === ag);
+      const aPend = aTrips.filter(b => calcTrip(b).due > 0).length;
+      return `<div class="stat-pill" style="padding:9px 12px;text-align:left;">
+        <div style="font-size:12px;font-weight:900;color:var(--text);margin-bottom:4px;">${ag}</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);">
+          <span>Trips</span>
+          <strong style="font-size:15px;color:var(--text);">${aTrips.length}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--muted);margin-top:2px;">
+          <span>Pending</span>
+          <strong class="${aPend > 0 ? 'txt-amber' : 'txt-green'}" style="font-size:15px;">${aPend}</strong>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const grid = document.getElementById('calGrid');
+  const wkEl = document.querySelector('#page-calendar .weekdays');
+  if (wkEl) wkEl.style.display = 'none';
+  grid.classList.remove('single-day-grid');
+  grid.classList.add('cal-list-mode');
+
+  const headerHtml = '';
+
+  if (calViewMode === 'day') {
+    const dObj = new Date(today + 'T00:00:00');
+    const trips = state.bookings.filter(b => tripCoversDate(b, today));
+    const exps = state.expenses.filter(e => e.date === today);
+    const wkLabel = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][dObj.getDay()];
+    grid.innerHTML = headerHtml + buildDayListHtml(today, dObj.getDate(), wkLabel, trips, exps, today);
+  } else {
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    let html = headerHtml;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ds = ym + '-' + String(d).padStart(2, '0');
+      const trips = state.bookings.filter(b => tripCoversDate(b, ds));
+      const exps = state.expenses.filter(e => e.date === ds);
+      const wkLabel = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(calYear, calMonth, d).getDay()];
+      html += buildDayListHtml(ds, d, wkLabel, trips, exps, today);
+    }
+    grid.innerHTML = html;
+  }
+
+  grid.querySelectorAll('[data-cal-receive]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const trip = state.bookings.find(x => x.id === btn.dataset.calReceive);
+      if (!trip) return;
+      trip.received = calcTrip(trip).net;
+      saveState();
+      renderCalendar();
+      if (document.getElementById('page-breakdown').classList.contains('active')) renderBreakdown();
+      if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+      toast('Payment Received!');
+    });
+  });
+
+  grid.querySelectorAll('[data-ds]').forEach(el => {
+    el.addEventListener('click', () => openDayModal(el.dataset.ds));
+  });
+}
+
+document.getElementById('calPrev').addEventListener('click', () => {
+  calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar();
+});
+document.getElementById('calNext').addEventListener('click', () => {
+  calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
+});
+document.getElementById('calToday').addEventListener('click', () => {
+  const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth();
+  calViewMode = 'day';
+  renderCalendar();
+});
+document.getElementById('calMonthBtn').addEventListener('click', () => {
+  calViewMode = 'month';
+  renderCalendar();
+});
+
+/* DAY HISTORY & ALL ACTIONS MODAL */
+function openDayModal(ds) {
+  selectedDate = ds;
+  const dObj = new Date(ds + 'T00:00:00');
+  document.getElementById('dayModalTitle').textContent = fmtDate(ds);
+
+  const trips = state.bookings.filter(b => tripCoversDate(b, ds));
+  const exps = state.expenses.filter(e => e.date === ds);
+  const carSum = exps.filter(e => e.type === 'car').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const homeSum = exps.filter(e => e.type === 'home').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const revSum = trips.reduce((s, b) => s + Number(b.rent || 0), 0);
+
+  document.getElementById('dayModalSub').textContent =
+    `${trips.length} trip(s) · Rev ${fmt(revSum)} · Car ${fmt(carSum)} · Self ${fmt(homeSum)}`;
+
+  const _availShifts = getAvailableShiftsForDate(ds, null);
+  let html = `
+    <div class="quick-add-grid">
+      <button class="btn ${_availShifts.length ? 'btn-green' : 'btn-outline'} btn-sm" id="dmAddBooking" ${_availShifts.length ? '' : 'disabled style="opacity:0.5;cursor:not-allowed;"'}>${_availShifts.length ? '➕ Booking' : 'Booked'}</button>
+      <button class="btn btn-red btn-sm" id="dmAddExpense">➕ Expense</button>
+    </div>
+  `;
+
+  if (trips.length) {
+    html += trips.map(b => {
+      const c = calcTrip(b);
+      return `
+        <div class="hist-item">
+          <div class="hist-head">
+            <div>
+              <strong>${esc(b.agent)} — ${tripDays(b) > 1 ? tripDays(b) + ' Days (' + fmtDate(b.date) + ' → ' + fmtDate(tripEndDate(b)) + ')' : esc(b.shift)}</strong>
+              <div style="font-size:12px;color:var(--muted);">${esc(b.route || 'No route')}</div>
+            </div>
+            <span class="hist-tag trip">Trip</span>
+          </div>
+          <div class="calc-row"><span>Gross Rent</span><strong>${fmt(c.gross)}</strong></div>
+          <div class="calc-row"><span>Agent Commission</span><strong class="txt-purple">−${fmt(c.comm)}</strong></div>
+          <div class="calc-row"><span>Net Payable</span><strong class="txt-blue">${fmt(c.net)}</strong></div>
+          <div class="calc-row"><span>Received</span><strong class="txt-green">${fmt(c.received)}</strong></div>
+          <div class="calc-row"><span>Pending Due</span><strong class="${c.due > 0 ? 'txt-red' : 'txt-green'}">${fmt(c.due)}</strong></div>
+          ${b.notes ? `<div style="font-size:12px;color:var(--muted);margin-top:4px;">Note: ${esc(b.notes)}</div>` : ''}
+          <div class="hist-actions">
+            <button class="btn btn-primary btn-sm" data-view-card="${b.id}">🧾 Card</button>
+            <button class="btn btn-outline btn-sm" data-edit-trip="${b.id}" aria-label="Edit">✏️</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  if (exps.length) {
+    html += exps.map(e => `
+      <div class="hist-item">
+        <div class="hist-head">
+          <div>
+            <strong>${esc(e.type === 'home' ? 'Self Expense' : e.category)}</strong>
+            <div style="font-size:12px;color:var(--muted);">${esc(e.note || '—')}</div>
+          </div>
+          <span class="hist-tag ${e.type}">${e.type === 'home' ? 'Self' : (e.type === 'other' ? 'Other' : 'Car')}</span>
+        </div>
+        <div class="calc-row" style="border:none;padding:2px 0;">
+          <span>Amount</span>
+          <strong class="${e.type === 'home' ? 'txt-purple' : 'txt-red'}">−${fmt(e.amount)}</strong>
+        </div>
+        <div class="hist-actions">
+          <button class="btn btn-outline btn-sm" data-edit-exp="${e.id}" aria-label="Edit">✏️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  if (!trips.length && !exps.length) {
+    html += `<div style="text-align:center;color:var(--muted);padding:24px 10px;font-size:13px;">No entries for this date yet.</div>`;
+  }
+
+  const body = document.getElementById('dayModalBody');
+  body.innerHTML = html;
+
+  document.getElementById('dmAddBooking').addEventListener('click', () => {
+    closeModal('dayModal');
+    openBookingModal(null, ds);
+  });
+  document.getElementById('dmAddExpense').addEventListener('click', () => {
+    closeModal('dayModal'); openExpenseModal(null, ds, 'car');
+  });
+  body.querySelectorAll('[data-view-card]').forEach(btn => {
+    btn.addEventListener('click', () => { closeModal('dayModal'); openCardModal(btn.dataset.viewCard); });
+  });
+  body.querySelectorAll('[data-edit-trip]').forEach(btn => {
+    btn.addEventListener('click', () => { closeModal('dayModal'); openBookingModal(btn.dataset.editTrip, ds); });
+  });
+  body.querySelectorAll('[data-edit-exp]').forEach(btn => {
+    btn.addEventListener('click', () => { closeModal('dayModal'); openExpenseModal(btn.dataset.editExp, ds); });
+  });
+
+  openModal('dayModal');
+}
+
+/* BOOKING MODAL */
+function updateLiveTripCalc() {
+  const rent = Number(document.getElementById('bRent').value) || 0;
+  const isPaid = document.getElementById('bReceived').value === 'yes';
+  const pct = Number(state.settings.commissionPct ?? 20);
+  const comm = Math.round((rent * pct) / 100);
+  const net = rent - comm;
+  const rec = isPaid ? net : 0;
+  const due = Math.max(0, net - rec);
+  document.getElementById('bLiveCalc').innerHTML = `
+    <div class="calc-row"><span>Gross Rent</span><strong>${fmt(rent)}</strong></div>
+    <div class="calc-row"><span>Agent Commission</span><strong class="txt-purple">−${fmt(comm)}</strong></div>
+    <div class="calc-row"><span>Net Payable</span><strong class="txt-blue">${fmt(net)}</strong></div>
+    <div class="calc-row"><span>Pending Due</span><strong class="${due > 0 ? 'txt-red' : 'txt-green'}">${fmt(due)}</strong></div>
+  `;
+}
+
+document.getElementById('bMultiDay').addEventListener('change', e => {
+  const wrap = document.getElementById('bEndDateWrap');
+  wrap.style.display = e.target.checked ? 'block' : 'none';
+  if (e.target.checked && (!document.getElementById('bEndDate').value || document.getElementById('bEndDate').value < document.getElementById('bDate').value)) {
+    document.getElementById('bEndDate').value = document.getElementById('bDate').value;
+  }
+});
+document.getElementById('bRent').addEventListener('input', updateLiveTripCalc);
+document.getElementById('bReceived').addEventListener('change', updateLiveTripCalc);
+function getAvailableShiftsForDate(ds, excludeId) {
+  const existing = state.bookings.filter(b => b.id !== excludeId && tripCoversDate(b, ds));
+  const has24 = existing.some(b => {
+    const sl = String(b.shift || '').toLowerCase();
+    return (!sl.includes('day') && !sl.includes('night')) || tripDays(b) > 1;
+  });
+  if (has24) return [];
+  const hasDay = existing.some(b => String(b.shift || '').toLowerCase().includes('day'));
+  const hasNight = existing.some(b => String(b.shift || '').toLowerCase().includes('night'));
+  if (hasDay && hasNight) return [];
+  if (hasDay) return ['Night Shift (12h)'];
+  if (hasNight) return ['Day Shift (12h)'];
+  return ['Day Shift (12h)', 'Night Shift (12h)', '24 Hours Shift'];
+}
+
+function syncShiftDropdown(ds, excludeId, preferredShift) {
+  const sel = document.getElementById('bShift');
+  const saveBtn = document.querySelector('#bookingForm button[type="submit"]');
+  const avail = getAvailableShiftsForDate(ds, excludeId);
+  if (!avail.length) {
+    sel.innerHTML = '';
+    sel.disabled = true;
+    if (saveBtn) saveBtn.disabled = true;
+  } else {
+    sel.disabled = false;
+    if (saveBtn) saveBtn.disabled = false;
+    sel.innerHTML = avail.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if (preferredShift && avail.includes(preferredShift)) {
+      sel.value = preferredShift;
+    } else if (avail.includes('24 Hours Shift')) {
+      sel.value = '24 Hours Shift';
+    } else {
+      sel.value = avail[0];
+    }
+  }
+  return sel.value;
+}
+
+['bDate', 'bShift'].forEach(fid => {
+  document.getElementById(fid).addEventListener('change', () => {
+    const curId = document.getElementById('bId').value || null;
+    if (fid === 'bDate') {
+      syncShiftDropdown(document.getElementById('bDate').value, curId, document.getElementById('bShift').value);
+    }
+  });
+});
+
+function openBookingModal(editId, ds) {
+  const b = editId ? state.bookings.find(x => x.id === editId) : null;
+  const targetDate = b ? b.date : ds;
+  const avail = getAvailableShiftsForDate(targetDate, b ? b.id : null);
+  if (!b && !avail.length) {
+    toast('Fully booked on ' + fmtDate(targetDate));
+    return;
+  }
+  document.getElementById('bookingModalTitle').textContent = b ? 'Edit Booking (' + fmtDate(b.date) + ')' : 'Add Booking (' + fmtDate(ds) + ')';
+  document.getElementById('bId').value = b ? b.id : '';
+  document.getElementById('bDate').value = targetDate;
+  const chosenShift = syncShiftDropdown(targetDate, b ? b.id : null, b ? b.shift : '24 Hours Shift');
+  const isMulti = b ? (tripEndDate(b) > b.date) : false;
+  document.getElementById('bMultiDay').checked = isMulti;
+  document.getElementById('bEndDate').value = b ? tripEndDate(b) : ds;
+  document.getElementById('bEndDateWrap').style.display = isMulti ? 'block' : 'none';
+  document.getElementById('bAgent').value = b ? b.agent : 'KK';
+  document.getElementById('bRent').value = b ? b.rent : '';
+  document.getElementById('bDeposit').value = b ? (b.deposit || 0) : 0;
+  document.getElementById('bRoute').value = b ? (b.route || '') : '';
+  document.getElementById('bReceived').value = (b && calcTrip(b).due <= 0 && calcTrip(b).net > 0) ? 'yes' : 'no';
+  document.getElementById('bNotes').value = b ? (b.notes || '') : '';
+  document.getElementById('bDeleteBtn').style.display = b ? 'inline-flex' : 'none';
+  updateLiveTripCalc();
+  openModal('bookingModal');
+}
+
+document.getElementById('bookingForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('bId').value;
+  const ds = document.getElementById('bDate').value;
+  if (!getAvailableShiftsForDate(ds, id || null).length) {
+    toast('Fully booked on ' + fmtDate(ds));
+    return;
+  }
+  const isMulti = document.getElementById('bMultiDay').checked;
+  const endVal = document.getElementById('bEndDate').value;
+  const finalEnd = (isMulti && endVal && endVal >= ds) ? endVal : ds;
+  const obj = {
+    id: id || uid(),
+    date: ds,
+    endDate: finalEnd,
+    agent: document.getElementById('bAgent').value,
+    shift: document.getElementById('bShift').value,
+    rent: Number(document.getElementById('bRent').value) || 0,
+    deposit: Number(document.getElementById('bDeposit').value) || 0,
+    route: document.getElementById('bRoute').value.trim(),
+    received: (() => {
+      const rVal = Number(document.getElementById('bRent').value) || 0;
+      const cPct = Number(state.settings.commissionPct ?? 20);
+      const netVal = rVal - Math.round((rVal * cPct) / 100);
+      return document.getElementById('bReceived').value === 'yes' ? netVal : 0;
+    })(),
+    notes: document.getElementById('bNotes').value.trim()
+  };
+  if (id) {
+    const idx = state.bookings.findIndex(x => x.id === id);
+    if (idx >= 0) state.bookings[idx] = obj;
+    toast('Booking updated!');
+  } else {
+    state.bookings.push(obj);
+    toast('Booking saved!');
+  }
+  saveState();
+  closeModal('bookingModal');
+  renderCalendar();
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+});
+
+document.getElementById('bDeleteBtn').addEventListener('click', () => {
+  const id = document.getElementById('bId').value;
+  if (!id) return;
+  state.bookings = state.bookings.filter(x => x.id !== id);
+  saveState();
+  closeModal('bookingModal');
+  renderCalendar();
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+  toast('Booking deleted');
+});
+
+/* EXPENSE MODAL */
+function syncExpCatVis() {
+  const t = document.getElementById('eType').value;
+  document.getElementById('eCatWrap').style.display = t === 'car' ? 'block' : 'none';
+  const noteInp = document.getElementById('eNote');
+  const noteLbl = document.getElementById('eNoteLabel');
+  if (t === 'other') {
+    noteLbl.textContent = 'Note (Required for Other) *';
+    noteInp.required = true;
+    noteInp.placeholder = 'Write what this expense is for...';
+  } else {
+    noteLbl.textContent = 'Note / Detail';
+    noteInp.required = false;
+    noteInp.placeholder = t === 'home' ? 'e.g. Utility bill, personal item...' : 'e.g. Fuel, oil change, wash...';
+  }
+}
+document.getElementById('eType').addEventListener('change', syncExpCatVis);
+
+function openExpenseModal(editId, ds, defaultType = 'car') {
+  const ex = editId ? state.expenses.find(x => x.id === editId) : null;
+  document.getElementById('expenseModalTitle').textContent = ex ? 'Edit Expense (' + fmtDate(ex.date) + ')' : 'Add Expense (' + fmtDate(ds) + ')';
+  document.getElementById('eId').value = ex ? ex.id : '';
+  document.getElementById('eDate').value = ex ? ex.date : ds;
+  document.getElementById('eType').value = ex ? ex.type : defaultType;
+  document.getElementById('eCat').value = (ex && ex.type === 'car') ? ex.category : 'Fuel / Petrol';
+  document.getElementById('eAmount').value = ex ? ex.amount : '';
+  document.getElementById('eNote').value = ex ? (ex.note || '') : '';
+  document.getElementById('eDeleteBtn').style.display = ex ? 'inline-flex' : 'none';
+  syncExpCatVis();
+  openModal('expenseModal');
+}
+
+document.getElementById('expenseForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('eId').value;
+  const type = document.getElementById('eType').value;
+  const obj = {
+    id: id || uid(),
+    date: document.getElementById('eDate').value,
+    type,
+    category: type === 'home' ? 'Self' : (type === 'other' ? 'Other' : document.getElementById('eCat').value),
+    amount: Number(document.getElementById('eAmount').value) || 0,
+    note: document.getElementById('eNote').value.trim()
+  };
+  if (id) {
+    const idx = state.expenses.findIndex(x => x.id === id);
+    if (idx >= 0) state.expenses[idx] = obj;
+    toast('Expense updated!');
+  } else {
+    state.expenses.push(obj);
+    toast('Expense saved!');
+  }
+  saveState();
+  closeModal('expenseModal');
+  renderCalendar();
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+});
+
+document.getElementById('eDeleteBtn').addEventListener('click', () => {
+  const id = document.getElementById('eId').value;
+  if (!id) return;
+  state.expenses = state.expenses.filter(x => x.id !== id);
+  saveState();
+  closeModal('expenseModal');
+  renderCalendar();
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+  toast('Expense deleted');
+});
+
+/* TRIP CARD + PNG SHARE */
+function openCardModal(id) {
+  const b = state.bookings.find(x => x.id === id);
+  if (!b) return;
+  currentCardId = id;
+  const c = calcTrip(b);
+  const s = state.settings;
+  document.getElementById('cardBody').innerHTML = `
+    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);background:var(--surface-2);">
+      <div style="background:linear-gradient(135deg,#003e9c,#0056d6);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:11px;opacity:.85;font-weight:700;">${esc(s.businessName)} • ${esc(s.carName)}</div>
+          <div style="font-size:22px;font-weight:900;margin-top:2px;">${esc(b.agent)}</div>
+        </div>
+        <div class="plate" style="font-size:12px;">${esc(s.carPlate)}</div>
+      </div>
+      <div style="padding:14px 16px;">
+        <div class="calc-row"><span>Agent Name</span><strong>${esc(b.agent)}</strong></div>
+        <div class="calc-row"><span>Shift / Duration</span><strong>${tripDays(b) > 1 ? tripDays(b) + ' Days (' + fmtDate(b.date) + ' → ' + fmtDate(tripEndDate(b)) + ')' : esc(b.shift)}</strong></div>
+        <div class="calc-row"><span>Route</span><strong>${esc(b.route || '—')}</strong></div>
+        <div class="calc-row"><span>Total Rent (Gross)</span><strong>${fmt(c.gross)}</strong></div>
+        <div class="calc-row"><span>Commission Deducted</span><strong class="txt-purple">−${fmt(c.comm)}</strong></div>
+        <div class="calc-row"><span>Net Payable</span><strong class="txt-blue">${fmt(c.net)}</strong></div>
+        <div class="calc-row"><span>Received</span><strong class="txt-green">${fmt(c.received)}</strong></div>
+        <div class="calc-row"><span>Pending Due</span><strong class="${c.due > 0 ? 'txt-red' : 'txt-green'}">${fmt(c.due)}</strong></div>
+        <div class="calc-row"><span>Notes</span><span>${esc(b.notes || '—')}</span></div>
+      </div>
+    </div>
+  `;
+  openModal('cardModal');
+}
+
+document.getElementById('cEditBtn').addEventListener('click', () => {
+  if (!currentCardId) return;
+  closeModal('cardModal');
+  openBookingModal(currentCardId);
+});
+
+function renderCardCanvas(b) {
+  const c = calcTrip(b);
+  const s = state.settings;
+  const cv = document.createElement('canvas');
+  cv.width = 900; cv.height = 980;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#0b1120'; ctx.fillRect(0, 0, cv.width, cv.height);
+  const g = ctx.createLinearGradient(0, 0, 900, 180);
+  g.addColorStop(0, '#003e9c'); g.addColorStop(1, '#0056d6');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 185);
+  ctx.fillStyle = '#dbeafe'; ctx.font = 'bold 26px system-ui, sans-serif';
+  ctx.fillText((s.businessName + ' — ' + s.carName).toUpperCase(), 48, 66);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 54px system-ui, sans-serif';
+  ctx.fillText(b.agent, 48, 134);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(665, 58, 185, 68);
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 34px system-ui, sans-serif';
+  ctx.fillText(s.carPlate, 686, 104);
+
+  const rows = [
+    ['Agent Name', b.agent, '#f1f5f9'],
+    ['Shift / Duration', b.shift, '#f1f5f9'],
+    ['Route', b.route || '—', '#f1f5f9'],
+    ['Total Rent (Gross)', fmt(c.gross), '#f1f5f9'],
+    ['Commission Deducted', '−' + fmt(c.comm), '#a78bfa'],
+    ['Net Payable', fmt(c.net), '#60a5fa'],
+    ['Received', fmt(c.received), '#4ade80'],
+    ['Pending Due', fmt(c.due), c.due > 0 ? '#f87171' : '#4ade80'],
+    ['Notes', b.notes || '—', '#cbd5e1']
+  ];
+  let y = 250;
+  rows.forEach(([k, v, col]) => {
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 26px system-ui, sans-serif';
+    ctx.textAlign = 'left'; ctx.fillText(k, 52, y);
+    ctx.fillStyle = col; ctx.font = 'bold 28px system-ui, sans-serif';
+    ctx.textAlign = 'right'; ctx.fillText(String(v).slice(0, 28), 848, y);
+    ctx.strokeStyle = '#26334d'; ctx.beginPath(); ctx.moveTo(52, y + 24); ctx.lineTo(848, y + 24); ctx.stroke();
+    y += 78;
+  });
+  return cv;
+}
+
+function showPngImageFallback(cv, b) {
+  const dataUrl = cv.toDataURL('image/png');
+  const body = document.getElementById('cardBody');
+  const existing = document.getElementById('pngFallbackWrap');
+  if (existing) existing.remove();
+  const wrap = document.createElement('div');
+  wrap.id = 'pngFallbackWrap';
+  wrap.style.cssText = 'margin-top:12px;text-align:center;background:var(--surface-2);border:1px solid rgba(0,229,255,0.45);border-radius:12px;padding:10px;';
+  wrap.innerHTML = `
+    <div style="font-size:12px;font-weight:800;color:var(--neon);margin-bottom:8px;">Long-press the image below → Save to Photos to save to your Gallery</div>
+    <img src="${dataUrl}" alt="Trip Card PNG" style="width:100%;max-width:360px;border-radius:10px;display:block;margin:0 auto;box-shadow:0 8px 20px rgba(0,0,0,0.45);">
+  `;
+  body.appendChild(wrap);
+  wrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+document.getElementById('cSavePngBtn').addEventListener('click', () => {
+  const b = state.bookings.find(x => x.id === currentCardId);
+  if (!b) return;
+  const cv = renderCardCanvas(b);
+  const fileName = `Trip-${b.agent}-${b.date}.png`;
+  // Always show real <img> inside modal so iPhone/WebView Long-Press -> Save to Photos always works
+  showPngImageFallback(cv, b);
+
+  cv.toBlob(async blob => {
+    if (!blob) { toast('Image ready! Long-press to save.'); return; }
+    const file = new File([blob], fileName, { type: 'image/png' });
+    // On iPhone/Mobile, native Share Sheet lets user tap "Save Image" straight to Gallery
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: fileName, files: [file] });
+        toast('Share sheet opened → tap Save Image!');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    // Fallback blob download for desktop / Android browsers
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('PNG ready! Long-press image if blocked.');
+    } catch (e) {
+      toast('Long-press the image → Save to Photos');
+    }
+  }, 'image/png');
+});
+
+document.getElementById('cShareBtn').addEventListener('click', () => {
+  const b = state.bookings.find(x => x.id === currentCardId);
+  if (!b) return;
+  const cv = renderCardCanvas(b);
+  const c = calcTrip(b);
+  const text = `${state.settings.businessName} (${state.settings.carPlate})\nAgent: ${b.agent}\nShift: ${b.shift}\nRoute: ${b.route || '—'}\nGross: ${fmt(c.gross)}\nCommission: −${fmt(c.comm)}\nNet: ${fmt(c.net)}\nReceived: ${fmt(c.received)}\nPending: ${fmt(c.due)}`;
+  cv.toBlob(async blob => {
+    const file = new File([blob], `Trip-${b.agent}.png`, { type: 'image/png' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ title: 'Trip Card', text, files: [file] }); return; } catch (e) {}
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast('Details copied! Share anywhere.')).catch(() => toast('Use the Save PNG button'));
+    } else toast('Use the Save PNG button');
+  });
+});
+
+/* PAGE 2: BREAKDOWN */
+function getScopedData() {
+  if (bdScope === 'custom') {
+    const trips = state.bookings.filter(b => tripEndDate(b) >= customFrom && b.date <= customTo);
+    const exps = state.expenses.filter(e => e.date >= customFrom && e.date <= customTo);
+    return { trips, exps, label: fmtDate(customFrom) + ' → ' + fmtDate(customTo) };
+  }
+  const ym = calYear + '-' + String(calMonth + 1).padStart(2, '0');
+  const trips = state.bookings.filter(b => b.date.startsWith(ym) || tripEndDate(b).startsWith(ym));
+  const exps = state.expenses.filter(e => e.date.startsWith(ym));
+  const label = document.getElementById('calTitle').textContent;
+  return { trips, exps, label };
+}
+
+function renderBreakdown() {
+  const { trips, exps, label } = getScopedData();
+  const pct = Number(state.settings.commissionPct ?? 20);
+  const totalRev = trips.reduce((s, b) => s + Number(b.rent || 0), 0);
+  const totalComm = trips.reduce((s, b) => s + calcTrip(b).comm, 0);
+  const netRental = totalRev - totalComm;
+  const totalRec = trips.reduce((s, b) => s + Number(b.received || 0), 0);
+  const totalDue = Math.max(0, netRental - totalRec);
+  const carExp = exps.filter(e => e.type === 'car').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const homeExp = exps.filter(e => e.type === 'home').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const otherExp = exps.filter(e => e.type === 'other').reduce((s, e) => s + Number(e.amount || 0), 0);
+  const finalBalance = netRental - carExp - homeExp - otherExp;
+  const availableBalance = finalBalance - totalDue;
+
+  if (typeof window.__hideAvail === 'undefined') window.__hideAvail = false;
+  document.getElementById('bdHero').innerHTML = `
+    <div class="bento-hero">
+      <div class="bento-card bento-avail">
+        <div class="bento-top">
+          <span class="bento-label">Available</span>
+          <button class="bento-eye" id="toggleAvailEye" aria-label="Hide or show balance">${window.__hideAvail ? '👁️' : '🙈'}</button>
+        </div>
+        <div class="bento-avail-val">${window.__hideAvail ? '•••••' : fmt(availableBalance)}</div>
+        <div class="bento-top">
+          <span class="bento-brand-dots"><i></i><i></i></span>
+          <span class="bento-arrow">→</span>
+        </div>
+      </div>
+      <div class="bento-card bento-pending">
+        <div class="bento-top">
+          <span class="bento-label">Pending</span>
+          <span class="bento-arrow">↓</span>
+        </div>
+        <div class="bento-sm-val">${fmt(totalDue)}</div>
+      </div>
+      <div class="bento-card bento-total">
+        <div class="bento-top">
+          <span class="bento-label">Total Balance</span>
+          <span class="bento-arrow">↗</span>
+        </div>
+        <div class="bento-sm-val">${fmt(finalBalance)}</div>
+      </div>
+    </div>
+  `;
+  const eyeBtn = document.getElementById('toggleAvailEye');
+  if (eyeBtn) eyeBtn.addEventListener('click', () => { window.__hideAvail = !window.__hideAvail; renderBreakdown(); });
+
+  function buildMiniSpeedo(label, displayVal, pctVal, color) {
+    const cx = 50, cy = 50, r = 38;
+    const startDeg = 145, sweepDeg = 250;
+    const p = (deg, rad) => {
+      const a = (deg * Math.PI) / 180;
+      return [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+    };
+    const arc = (a1, a2) => {
+      const [x1, y1] = p(a1, r), [x2, y2] = p(a2, r);
+      const large = (a2 - a1) > 180 ? 1 : 0;
+      return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    };
+    const frac = Math.max(0.04, Math.min(1, pctVal));
+    const endDeg = startDeg + frac * sweepDeg;
+    const shortStr = String(displayVal);
+    const fSize = shortStr.length >= 8 ? 11 : (shortStr.length >= 6 ? 12.5 : 14);
+    return `<div class="speedo-card">
+      <svg viewBox="0 0 100 84" aria-hidden="true">
+        <path d="${arc(startDeg, startDeg + sweepDeg)}" fill="none" stroke="rgba(148,163,184,0.20)" stroke-width="7.5" stroke-linecap="round"/>
+        <path d="${arc(startDeg, endDeg)}" fill="none" stroke="${color}" stroke-width="7.5" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${color});"/>
+        <text x="50" y="54" text-anchor="middle" fill="${color}" font-size="${fSize}" font-weight="900" font-family="system-ui, sans-serif">${shortStr}</text>
+      </svg>
+      <small>${label}</small>
+    </div>`;
+  }
+
+  const baseRev = Math.max(1, totalRev);
+  const baseNet = Math.max(1, netRental);
+  const row1 = [
+    buildMiniSpeedo('Revenue', fmt(totalRev), totalRev > 0 ? 1 : 0.04, '#34d399'),
+    buildMiniSpeedo('Commission', '−' + fmt(totalComm), totalComm / baseRev, '#fbbf24'),
+    buildMiniSpeedo('Net Profit', fmt(netRental), netRental / baseRev, '#38bdf8')
+  ].join('');
+  const row2 = [
+    buildMiniSpeedo('Car', '−' + fmt(carExp), carExp / baseNet, '#ff3b6b'),
+    buildMiniSpeedo('Self', '−' + fmt(homeExp), homeExp / baseNet, '#c084fc')
+  ].join('');
+  document.getElementById('bdCircles').outerHTML = `<div id="bdCircles"><div class="speedo-grid">${row1}</div><div class="speedo-grid-row2">${row2}</div></div>`;
+
+}
+
+function openAgentPendingModal(agentName) {
+  const { trips } = getScopedData();
+  const pendingTrips = trips
+    .filter(b => b.agent === agentName && calcTrip(b).due > 0)
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const dueSum = pendingTrips.reduce((s, b) => s + calcTrip(b).due, 0);
+
+  document.getElementById('agPendingTitle').textContent = agentName + ' — Pending';
+  document.getElementById('agPendingSub').textContent = `${pendingTrips.length} booking(s) · ${fmt(dueSum)}`;
+
+  const bodyEl = document.getElementById('agPendingBody');
+  if (!pendingTrips.length) {
+    bodyEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">No pending bookings for ${esc(agentName)}.</div>`;
+  } else {
+    bodyEl.innerHTML = pendingTrips.map(b => {
+      const c = calcTrip(b);
+      return `
+        <div class="hist-item">
+          <div class="hist-head">
+            <div>
+              <strong>${tripDays(b) > 1 ? tripDays(b) + ' Days (' + fmtDate(b.date) + ' → ' + fmtDate(tripEndDate(b)) + ')' : esc(fmtDate(b.date)) + ' · ' + esc(b.shift)}</strong>
+              ${b.route ? `<div style="font-size:12px;color:var(--muted);">${esc(b.route)}</div>` : ''}
+            </div>
+            <button class="btn btn-green btn-sm" style="padding:5px 10px;font-size:13px;line-height:1;" data-ag-mark-paid="${b.id}" title="Mark Paid" aria-label="Mark Paid">✅</button>
+          </div>
+          <div class="calc-row"><span>Rent</span><strong>${fmt(c.gross)}</strong></div>
+          <div class="calc-row"><span>Commission</span><strong class="txt-amber">−${fmt(c.comm)}</strong></div>
+          <div class="calc-row"><span>Pending</span><strong class="txt-amber">${fmt(c.due)}</strong></div>
+        </div>
+      `;
+    }).join('');
+    bodyEl.querySelectorAll('[data-ag-mark-paid]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const trip = state.bookings.find(x => x.id === btn.dataset.agMarkPaid);
+        if (!trip) return;
+        trip.received = calcTrip(trip).net;
+        saveState();
+        renderCalendar();
+        renderBreakdown();
+        if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+        openAgentPendingModal(agentName);
+        toast('Marked as Paid!');
+      });
+    });
+  }
+  openModal('agentPendingModal');
+}
+
+/* PAGE 3: TRANSACTIONS */
+let activeTxTab = 'self';
+
+function renderTransactions() {
+  const { trips, exps } = getScopedData();
+  const titleEl = document.getElementById('txCardTitle');
+  const totalEl = document.getElementById('txCardTotal');
+  const bodyEl = document.getElementById('txListBody');
+
+  document.querySelectorAll('.tx-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.txTab === activeTxTab);
+  });
+
+  if (activeTxTab === 'self' || activeTxTab === 'car') {
+    const typeKey = activeTxTab === 'self' ? 'home' : 'car';
+    const label = activeTxTab === 'self' ? 'Self' : 'Car';
+    const filtered = exps.filter(e => e.type === typeKey).sort((a, b) => b.date.localeCompare(a.date));
+    const sum = filtered.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+    titleEl.textContent = label;
+    totalEl.className = 'badge-total ' + typeKey;
+    totalEl.removeAttribute('style');
+    totalEl.textContent = '−' + fmt(sum);
+
+    if (!filtered.length) {
+      bodyEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:12px 0;">No items yet.</div>`;
+    } else {
+      bodyEl.innerHTML = `<div class="tx-list" style="margin-top:0;">
+        ${filtered.map(e => `
+          <div class="tx-row" data-tx-rcpt-exp="${e.id}" style="cursor:pointer;" title="Tap for JPG receipt">
+            <div class="tx-meta">
+              <strong>${esc(e.note || e.category || label)}</strong>
+              <small>${esc(fmtDate(e.date))}</small>
+            </div>
+            <div class="tx-right">
+              <strong class="${typeKey === 'home' ? 'txt-purple' : 'txt-red'}" style="font-variant-numeric:tabular-nums;">−${fmt(e.amount)}</strong>
+              <button class="btn btn-outline btn-sm" style="padding:5px 9px;font-size:13px;line-height:1;" data-tx-edit-exp="${e.id}" aria-label="Edit" title="Edit">✏️</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+      bodyEl.querySelectorAll('[data-tx-edit-exp]').forEach(btn => {
+        btn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          openExpenseModal(btn.dataset.txEditExp, todayStr(), typeKey);
+        });
+      });
+      bodyEl.querySelectorAll('[data-tx-rcpt-exp]').forEach(row => {
+        row.addEventListener('click', () => openExpenseReceiptModal(row.dataset.txRcptExp));
+      });
+    }
+    return;
+  }
+
+  // Agent earned commissions tab (KK or Sikander)
+  const ag = activeTxTab;
+  const aTrips = trips.filter(b => b.agent === ag).sort((a, b) => b.date.localeCompare(a.date));
+  const commSum = aTrips.reduce((s, b) => s + calcTrip(b).comm, 0);
+
+  titleEl.textContent = ag + ' Commission';
+  totalEl.className = 'badge-total';
+  totalEl.style.background = 'rgba(0,229,255,0.14)';
+  totalEl.style.color = '#00e5ff';
+  totalEl.style.border = '1px solid rgba(0,229,255,0.35)';
+  totalEl.textContent = fmt(commSum);
+
+  if (!aTrips.length) {
+    bodyEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:12px 0;">No trips yet.</div>`;
+  } else {
+    bodyEl.innerHTML = `<div class="tx-list" style="margin-top:0;">
+      ${aTrips.map(b => {
+        const c = calcTrip(b);
+        return `
+          <div class="tx-row">
+            <div class="tx-meta">
+              <strong>${esc(b.route || b.shift)}</strong>
+              <small>${esc(fmtDate(b.date))} · Rent ${fmt(c.gross)}</small>
+            </div>
+            <div class="tx-right">
+              <strong class="txt-green" style="font-variant-numeric:tabular-nums;">+${fmt(c.comm)}</strong>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>`;
+  }
+}
+
+document.querySelectorAll('.tx-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeTxTab = btn.dataset.txTab;
+    renderTransactions();
+  });
+});
+
+document.querySelectorAll('.seg-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.scope === 'custom') {
+      document.getElementById('crFrom').value = customFrom;
+      document.getElementById('crTo').value = customTo;
+      openModal('customRangeModal');
+      return;
+    }
+    bdScope = btn.dataset.scope;
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+    renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+  });
+});
+document.getElementById('crApplyBtn').addEventListener('click', () => {
+  const f = document.getElementById('crFrom').value;
+  const t = document.getElementById('crTo').value;
+  if (!f || !t || t < f) { toast('Please pick a valid date range'); return; }
+  customFrom = f; customTo = t;
+  bdScope = 'custom';
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === 'custom'));
+  document.getElementById('scopeCustomBtn').textContent = f.slice(5) + ' → ' + t.slice(5);
+  closeModal('customRangeModal');
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+});
+
+
+
+
+/* PAGE 3: SETTINGS */
+function renderSettings() {
+  document.getElementById('setBiz').value = state.settings.businessName || 'Hamza';
+  document.getElementById('setCar').value = state.settings.carName || 'Civic X';
+  document.getElementById('setPlate').value = state.settings.carPlate || 'DLF 087';
+  document.getElementById('setComm').value = state.settings.commissionPct ?? 20;
+}
+
+document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+  state.settings.businessName = document.getElementById('setBiz').value.trim() || 'Hamza';
+  state.settings.carName = document.getElementById('setCar').value.trim() || 'Civic X';
+  state.settings.carPlate = document.getElementById('setPlate').value.trim() || 'DLF 087';
+  state.settings.commissionPct = Number(document.getElementById('setComm').value) || 20;
+  saveState();
+  renderHeader();
+  renderCalendar();
+  renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions();
+  toast('Settings saved!');
+});
+
+
+let lastReportCanvas = null;
+
+function buildFullReportCanvas() {
+  ensureMaintArray();
+  const s = state.settings;
+  const pct = Number(s.commissionPct ?? 20);
+  const trips = [...state.bookings].sort((a, b) => b.date.localeCompare(a.date));
+  const exps = [...state.expenses].sort((a, b) => b.date.localeCompare(a.date));
+  const maint = [...state.maintenance];
+
+  const totalRev = trips.reduce((sum, b) => sum + Number(b.rent || 0), 0);
+  const totalComm = trips.reduce((sum, b) => sum + calcTrip(b).comm, 0);
+  const netRental = totalRev - totalComm;
+  const carExp = exps.filter(e => e.type === 'car').reduce((sum, e) => sum + Number(e.amount || 0), 0);
+  const selfExp = exps.filter(e => e.type === 'home').reduce((sum, e) => sum + Number(e.amount || 0), 0);
+  const otherExp = exps.filter(e => e.type === 'other').reduce((sum, e) => sum + Number(e.amount || 0), 0);
+  const finalBal = netRental - carExp - selfExp - otherExp;
+  const pctNet = v => netRental > 0 ? Math.round((v / netRental) * 100) + '%' : '0%';
+  const expLbl = t => t === 'home' ? 'Self' : (t === 'other' ? 'Other' : 'Car');
+
+  // Calculate exact dynamic height
+  const rowH = 38;
+  const H = 165 + 125 + 195
+    + (72 + Math.max(1, trips.length) * rowH + 28)
+    + (72 + Math.max(1, exps.length) * rowH + 28)
+    + (72 + Math.max(1, maint.length) * rowH + 60);
+
+  const cv = document.createElement('canvas');
+  cv.width = 1080;
+  cv.height = H;
+  const ctx = cv.getContext('2d');
+
+  // Background
+  ctx.fillStyle = '#070b18';
+  ctx.fillRect(0, 0, 1080, H);
+
+  // Header Banner
+  const g = ctx.createLinearGradient(0, 0, 1080, 145);
+  g.addColorStop(0, '#002c73');
+  g.addColorStop(0.6, '#0056d6');
+  g.addColorStop(1, '#6d28d9');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 1080, 145);
+
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = 'bold 22px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText('COMPLETE DATA REPORT  •  ' + todayStr(), 42, 52);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
+  ctx.fillText((s.businessName || 'Hamza') + ' — ' + (s.carName || 'Civic X'), 42, 108);
+
+  // Plate badge
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(830, 42, 208, 62);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 30px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(s.carPlate || 'DLF 087', 934, 83);
+
+  let y = 175;
+
+  // 4 Summary KPI Boxes
+  const kpis = [
+    ['TOTAL REVENUE', fmt(totalRev), '#00ff9d'],
+    ['COMMISSION (' + pct + '%)', '−' + fmt(totalComm), '#ffb800'],
+    ['NET PROFIT', fmt(netRental), '#38bdf8'],
+    ['FINAL BALANCE', fmt(finalBal), finalBal >= 0 ? '#00ff9d' : '#ff3b6b']
+  ];
+  const kw = 238, kg = 14;
+  kpis.forEach(([lbl, val, col], i) => {
+    const x = 42 + i * (kw + kg);
+    ctx.fillStyle = '#101930';
+    ctx.fillRect(x, y, kw, 96);
+    ctx.strokeStyle = '#26395e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x, y, kw, 96);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(lbl, x + 16, y + 32);
+    ctx.fillStyle = col;
+    ctx.font = 'bold 26px system-ui, sans-serif';
+    ctx.fillText(val, x + 16, y + 70);
+  });
+  y += 126;
+
+  function drawSectionTitle(txt) {
+    ctx.fillStyle = '#00e5ff';
+    ctx.font = 'bold 21px system-ui, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(txt.toUpperCase(), 42, y + 20);
+    ctx.strokeStyle = 'rgba(0,229,255,0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(42, y + 30);
+    ctx.lineTo(1038, y + 30);
+    ctx.stroke();
+    y += 42;
+  }
+
+  function drawTableHeader(cols) {
+    ctx.fillStyle = '#162447';
+    ctx.fillRect(42, y, 996, 34);
+    ctx.fillStyle = '#bae6fd';
+    ctx.font = 'bold 16px system-ui, sans-serif';
+    cols.forEach(([txt, x, align]) => {
+      ctx.textAlign = align || 'left';
+      ctx.fillText(txt, x, y + 22);
+    });
+    y += 34;
+  }
+
+  function drawTableRow(cols, idx) {
+    ctx.fillStyle = idx % 2 === 0 ? '#0d152a' : '#111c36';
+    ctx.fillRect(42, y, 996, rowH);
+    ctx.font = '16px system-ui, sans-serif';
+    cols.forEach(([txt, x, align, col, bold]) => {
+      ctx.fillStyle = col || '#e2e8f0';
+      ctx.font = (bold ? 'bold ' : '') + '16px system-ui, sans-serif';
+      ctx.textAlign = align || 'left';
+      ctx.fillText(String(txt).slice(0, 32), x, y + 24);
+    });
+    y += rowH;
+  }
+
+  // Expenses Summary
+  drawSectionTitle('Expense Summary (% of Net Profit)');
+  drawTableHeader([['Category', 58, 'left'], ['Amount', 780, 'right'], ['% of Net', 1020, 'right']]);
+  drawTableRow([['Car Expenses', 58, 'left', '#f1f5f9', true], ['−' + fmt(carExp), 780, 'right', '#ff3b6b', true], [pctNet(carExp), 1020, 'right', '#ff3b6b', true]], 0);
+  drawTableRow([['Self Expenses', 58, 'left', '#f1f5f9', true], ['−' + fmt(selfExp), 780, 'right', '#c084fc', true], [pctNet(selfExp), 1020, 'right', '#c084fc', true]], 1);
+  drawTableRow([['Other Expenses', 58, 'left', '#f1f5f9', true], ['−' + fmt(otherExp), 780, 'right', '#ffb800', true], [pctNet(otherExp), 1020, 'right', '#ffb800', true]], 2);
+  y += 28;
+
+  // All Bookings
+  drawSectionTitle('All Bookings (' + trips.length + ')');
+  drawTableHeader([
+    ['Date', 58, 'left'],
+    ['Agent', 195, 'left'],
+    ['Route / Shift', 315, 'left'],
+    ['Gross', 655, 'right'],
+    ['Net', 775, 'right'],
+    ['Rec', 895, 'right'],
+    ['Due', 1020, 'right']
+  ]);
+  if (!trips.length) {
+    drawTableRow([['No bookings recorded.', 58, 'left', '#94a3b8', false]], 0);
+  } else {
+    trips.forEach((b, i) => {
+      const c = calcTrip(b);
+      drawTableRow([
+        [b.date, 58, 'left'],
+        [b.agent, 195, 'left', '#38bdf8', true],
+        [(b.route || b.shift).slice(0, 22), 315, 'left'],
+        [fmt(c.gross), 655, 'right', '#f1f5f9', true],
+        [fmt(c.net), 775, 'right', '#38bdf8', true],
+        [fmt(c.received), 895, 'right', '#00ff9d', false],
+        [fmt(c.due), 1020, 'right', c.due > 0 ? '#ff3b6b' : '#00ff9d', true]
+      ], i);
+    });
+  }
+  y += 28;
+
+  // All Expenses
+  drawSectionTitle('All Expenses (' + exps.length + ')');
+  drawTableHeader([
+    ['Date', 58, 'left'],
+    ['Type', 210, 'left'],
+    ['Note / Category', 340, 'left'],
+    ['Amount', 1020, 'right']
+  ]);
+  if (!exps.length) {
+    drawTableRow([['No expenses recorded.', 58, 'left', '#94a3b8', false]], 0);
+  } else {
+    exps.forEach((e, i) => {
+      const tCol = e.type === 'home' ? '#c084fc' : (e.type === 'other' ? '#ffb800' : '#ff3b6b');
+      drawTableRow([
+        [e.date, 58, 'left'],
+        [expLbl(e.type), 210, 'left', tCol, true],
+        [(e.note || e.category || '—').slice(0, 42), 340, 'left'],
+        ['−' + fmt(e.amount), 1020, 'right', tCol, true]
+      ], i);
+    });
+  }
+  y += 28;
+
+  // Pending Maintenance (Separate)
+  drawSectionTitle('Agent Pending Maintenance (Excluded from Totals)');
+  drawTableHeader([
+    ['Date', 58, 'left'],
+    ['Agent', 210, 'left'],
+    ['Maintenance Note', 340, 'left'],
+    ['Status', 860, 'right'],
+    ['Amount', 1020, 'right']
+  ]);
+  if (!maint.length) {
+    drawTableRow([['No pending maintenance items.', 58, 'left', '#94a3b8', false]], 0);
+  } else {
+    maint.forEach((m, i) => {
+      drawTableRow([
+        [m.date || '—', 58, 'left'],
+        [m.agent, 210, 'left', '#38bdf8', true],
+        [String(m.note || '').slice(0, 34), 340, 'left'],
+        [m.done ? 'Done' : 'Pending', 860, 'right', m.done ? '#00ff9d' : '#ffb800', true],
+        [m.amount ? fmt(m.amount) : '—', 1020, 'right', '#f1f5f9', true]
+      ], i);
+    });
+  }
+
+  ctx.fillStyle = '#64748b';
+  ctx.font = '15px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText((s.businessName || 'Hamza') + ' • ' + (s.carPlate || 'DLF 087') + ' • Offline Report Image', 540, H - 18);
+  return cv;
+}
+
+function shareOrDownloadReportCanvas(cv) {
+  const fileName = `Hamza-Report-${todayStr()}.png`;
+  cv.toBlob(async blob => {
+    if (!blob) { toast('Long-press the image to save.'); return; }
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ title: fileName, files: [file] });
+        toast('Share sheet opened → Save Image!');
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    try {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      toast('Report PNG downloaded!');
+    } catch (e) {
+      toast('Long-press image → Save to Photos');
+    }
+  }, 'image/png');
+}
+
+/* EXPENSE RECEIPT JPG GENERATOR (OFFLINE) */
+let lastExpReceiptCanvas = null;
+let lastExpReceiptObj = null;
+
+function buildExpenseReceiptCanvas(exp) {
+  const W = 680, H = 760;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const isHome = exp.type === 'home';
+  const accent = isHome ? '#a855f7' : '#ff3b6b';
+  const typeLabel = isHome ? 'Self' : (exp.type === 'other' ? 'Other' : 'Car');
+
+  // Deep dark receipt background
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0b1224');
+  bg.addColorStop(1, '#060a14');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Inner receipt card
+  ctx.fillStyle = '#0f172a';
+  ctx.strokeStyle = 'rgba(0,229,255,0.28)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(36, 36, W - 72, H - 72, 24);
+  ctx.fill();
+  ctx.stroke();
+
+  // Top accent bar
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.roundRect(36, 36, W - 72, 12, [24, 24, 0, 0]);
+  ctx.fill();
+
+  // Header
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '900 36px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(state.settings.businessName || 'Hamza', 72, 112);
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '700 20px system-ui, -apple-system, sans-serif';
+  ctx.fillText((state.settings.carName || 'Civic X') + ' · ' + (state.settings.carPlate || 'DLF 087'), 72, 146);
+
+  // Badge
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.roundRect(W - 228, 86, 156, 40, 20);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 15px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('RECEIPT', W - 150, 112);
+
+  // Divider
+  ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([8, 8]);
+  ctx.beginPath();
+  ctx.moveTo(72, 186); ctx.lineTo(W - 72, 186);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Rows
+  const rows = [
+    ['Type', typeLabel],
+    ['Date', fmtDate(exp.date) || '—'],
+    ['Category', exp.category || typeLabel],
+    ['Note', exp.note || '—']
+  ];
+  let y = 248;
+  rows.forEach(([k, v]) => {
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 21px system-ui, -apple-system, sans-serif';
+    ctx.fillText(k, 72, y);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '800 22px system-ui, -apple-system, sans-serif';
+    const valStr = String(v);
+    ctx.fillText(valStr.length > 26 ? valStr.slice(0, 25) + '…' : valStr, W - 72, y);
+    y += 58;
+  });
+
+  // Amount highlight box
+  ctx.fillStyle = 'rgba(255,255,255,0.04)';
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(72, 502, W - 144, 134, 18);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '800 16px system-ui, -apple-system, sans-serif';
+  ctx.fillText('TOTAL AMOUNT', W / 2, 542);
+
+  ctx.fillStyle = accent;
+  ctx.font = '900 54px system-ui, -apple-system, sans-serif';
+  ctx.fillText('−' + fmt(exp.amount), W / 2, 606);
+
+  // Footer
+  ctx.fillStyle = '#64748b';
+  ctx.font = '600 15px system-ui, -apple-system, sans-serif';
+  ctx.fillText('Generated ' + fmtDate(todayStr()), W / 2, 686);
+  return cv;
+}
+
+function openExpenseReceiptModal(expId) {
+  const exp = state.expenses.find(x => x.id === expId);
+  if (!exp) return;
+  lastExpReceiptObj = exp;
+  const cv = buildExpenseReceiptCanvas(exp);
+  lastExpReceiptCanvas = cv;
+  const jpgUrl = cv.toDataURL('image/jpeg', 0.94);
+  document.getElementById('expReceiptBody').innerHTML = `
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Long-press to save, or tap JPG / Share.</div>
+    <img src="${jpgUrl}" alt="Expense Receipt JPG" style="width:100%;border-radius:12px;border:1px solid var(--border);display:block;">
+  `;
+  openModal('expReceiptModal');
+}
+
+document.getElementById('expRcptSaveBtn').addEventListener('click', () => {
+  if (!lastExpReceiptCanvas || !lastExpReceiptObj) return;
+  const a = document.createElement('a');
+  a.href = lastExpReceiptCanvas.toDataURL('image/jpeg', 0.94);
+  a.download = `receipt-${lastExpReceiptObj.type || 'exp'}-${lastExpReceiptObj.date || todayStr()}.jpg`;
+  a.click();
+  toast('Receipt JPG downloaded!');
+});
+
+document.getElementById('expRcptShareBtn').addEventListener('click', () => {
+  if (!lastExpReceiptCanvas || !lastExpReceiptObj) return;
+  lastExpReceiptCanvas.toBlob(async blob => {
+    const file = new File([blob], `receipt-${lastExpReceiptObj.date || todayStr()}.jpg`, { type: 'image/jpeg' });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ title: 'Expense Receipt', files: [file] }); return; } catch (e) {}
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = file.name;
+    a.click();
+    toast('Receipt JPG saved!');
+  }, 'image/jpeg', 0.94);
+});
+
+/* ZERO-DEPENDENCY OFFLINE PDF 1.4 GENERATOR (JPEG DCTDecode) */
+function canvasToPdfBlob(cv) {
+  const dataUrl = cv.toDataURL('image/jpeg', 0.92);
+  const binStr = atob(dataUrl.split(',')[1]);
+  const imgBytes = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+  const pdfW = 595.28;
+  const pdfH = Math.round((cv.height / cv.width) * pdfW * 100) / 100;
+
+  const enc = new TextEncoder();
+  const chunks = [];
+  const offsets = [0];
+  let byteLen = 0;
+  const pushStr = s => { const b = enc.encode(s); chunks.push(b); byteLen += b.length; };
+  const pushBytes = b => { chunks.push(b); byteLen += b.length; };
+
+  pushStr('%PDF-1.4\n');
+  pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+  offsets.push(byteLen);
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  offsets.push(byteLen);
+  pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+  offsets.push(byteLen);
+  pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pdfW} ${pdfH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+  offsets.push(byteLen);
+  pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+  pushBytes(imgBytes);
+  pushStr('\nendstream\nendobj\n');
+
+  const content = `q\n${pdfW} 0 0 ${pdfH} 0 0 cm\n/Im0 Do\nQ\n`;
+  offsets.push(byteLen);
+  pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+
+  const xrefPos = byteLen;
+  pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+  for (let i = 1; i < offsets.length; i++) {
+    pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+
+document.getElementById('exportImgBtn').addEventListener('click', async () => {
+  const cv = buildFullReportCanvas();
+  const pdfBlob = canvasToPdfBlob(cv);
+  const fileName = `hamza-civicx-report-${todayStr()}.pdf`;
+  const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+  if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+    try {
+      await navigator.share({ title: 'Data Report PDF', files: [pdfFile] });
+      toast('PDF ready!');
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(pdfBlob);
+  a.download = fileName;
+  a.click();
+  toast('PDF downloaded!');
+});
+
+document.getElementById('reportImgShareBtn').addEventListener('click', () => {
+  if (lastReportCanvas) shareOrDownloadReportCanvas(lastReportCanvas);
+});
+
+document.getElementById('exportJsonBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `hamza-civicx-backup-${todayStr()}.json`;
+  a.click();
+  toast('Backup JSON exported!');
+});
+
+document.getElementById('importJsonInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!parsed.bookings || !parsed.expenses) throw new Error('Invalid');
+      state = parsed;
+      saveState();
+      renderHeader(); renderCalendar(); renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions(); renderSettings();
+      toast('Backup restored!');
+    } catch (err) { toast('Invalid JSON file'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+
+let pendingAction = null;
+const confirmBar = document.getElementById('dataConfirmBar');
+document.getElementById('resetDemoBtn').addEventListener('click', () => {
+  pendingAction = 'reset';
+  document.getElementById('dataConfirmText').textContent = 'Restore sample demo data?';
+  confirmBar.classList.add('show');
+});
+document.getElementById('clearAllBtn').addEventListener('click', () => {
+  pendingAction = 'clear';
+  document.getElementById('dataConfirmText').textContent = 'Delete all trips and expenses?';
+  confirmBar.classList.add('show');
+});
+document.getElementById('dataConfirmCancel').addEventListener('click', () => {
+  pendingAction = null; confirmBar.classList.remove('show');
+});
+document.getElementById('dataConfirmYes').addEventListener('click', () => {
+  if (pendingAction === 'reset') { state = demoData(); toast('Demo data restored!'); }
+  if (pendingAction === 'clear') { state.bookings = []; state.expenses = []; toast('All data cleared!'); }
+  pendingAction = null;
+  confirmBar.classList.remove('show');
+  saveState(); renderHeader(); renderCalendar(); renderBreakdown(); if (document.getElementById('page-transactions').classList.contains('active')) renderTransactions(); renderSettings();
+});
+
+
+/* PAGE 3: AGENTS & PENDING MAINTENANCE */
+function ensureMaintArray() {
+  if (!Array.isArray(state.maintenance)) state.maintenance = [];
+}
+
+function getClaimBookingsForDate(ds) {
+  if (!ds) return [];
+  return state.bookings.filter(b => tripCoversDate(b, ds));
+}
+
+function syncMaintAgentFromDate(keepShift) {
+  const ds = document.getElementById('mClaimDate').value;
+  const shiftWrap = document.getElementById('mShiftWrap');
+  const shiftSel = document.getElementById('mShift');
+  const agentInp = document.getElementById('mAutoAgent');
+  const matches = getClaimBookingsForDate(ds);
+
+  if (!matches.length) {
+    shiftWrap.style.display = 'none';
+    shiftSel.innerHTML = '';
+    agentInp.value = '';
+    return null;
+  }
+  if (matches.length === 1) {
+    shiftWrap.style.display = 'none';
+    shiftSel.innerHTML = '';
+    agentInp.value = matches[0].agent;
+    return matches[0];
+  }
+  const prevShift = keepShift ? shiftSel.value : '';
+  shiftWrap.style.display = 'block';
+  shiftSel.innerHTML = matches.map(b => `<option value="${esc(b.id)}">${esc(b.shift)}</option>`).join('');
+  if (prevShift && matches.some(b => b.id === prevShift)) shiftSel.value = prevShift;
+  const chosen = matches.find(b => b.id === shiftSel.value) || matches[0];
+  agentInp.value = chosen ? chosen.agent : '';
+  return chosen;
+}
+
+function renderAgents() {
+  ensureMaintArray();
+  const dInp = document.getElementById('mClaimDate');
+  if (!dInp.value) dInp.value = todayStr();
+  syncMaintAgentFromDate(true);
+  const agents = ['KK', 'Sikander'];
+  document.getElementById('agSummaryGrid').innerHTML = agents.map(ag => {
+    const allM = state.maintenance.filter(m => m.agent === ag);
+    const openM = allM.filter(m => !m.done);
+    const doneM = allM.filter(m => m.done);
+    const openSum = openM.reduce((sum, m) => sum + Number(m.amount || 0), 0);
+    const doneSum = doneM.reduce((sum, m) => sum + Number(m.amount || 0), 0);
+    return `
+      <div class="kpi">
+        <small>${ag}</small>
+        <strong class="${openSum > 0 ? 'txt-amber' : 'txt-green'}">${fmt(openSum)}</strong>
+        <div class="hint">${openM.length} open · ${doneM.length} done (${fmt(doneSum)})</div>
+      </div>
+    `;
+  }).join('');
+
+  const openCount = state.maintenance.filter(m => !m.done).length;
+  document.getElementById('maintCountBadge').textContent = openCount + ' Open';
+
+  const maintEl = document.getElementById('maintList');
+  if (!state.maintenance.length) {
+    maintEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0;">No items yet.</div>`;
+  } else {
+    const sorted = [...state.maintenance].sort((a, b) => Number(a.done) - Number(b.done));
+    maintEl.innerHTML = sorted.map(m => `
+      <div class="tx-row" style="${m.done ? 'opacity:0.55;' : ''}">
+        <div class="tx-meta">
+          <strong style="${m.done ? 'text-decoration:line-through;' : ''}">${esc(m.note)}</strong>
+          <small>${esc(m.agent)} · ${esc(fmtDate(m.date || ''))}${m.shift ? ' · ' + esc(m.shift.replace(' Shift (12h)','').replace(' Shift','')) : ''}${m.amount ? ' · ' + fmt(m.amount) : ''}</small>
+        </div>
+        <div class="tx-right">
+          <button class="btn ${m.done ? 'btn-outline' : 'btn-green'} btn-sm" style="padding:5px 10px;font-size:13px;line-height:1;white-space:nowrap;" data-toggle-maint="${m.id}" title="${m.done ? 'Reopen' : 'Mark Done'}">${m.done ? '↩️' : '✅'}</button>
+          <button class="btn btn-red btn-sm" style="padding:5px 9px;font-size:13px;line-height:1;" data-del-maint="${m.id}" title="Delete">🗑️</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  maintEl.querySelectorAll('[data-toggle-maint]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = state.maintenance.find(m => m.id === btn.dataset.toggleMaint);
+      if (!item) return;
+      item.done = !item.done;
+      saveState(); renderAgents();
+      toast(item.done ? 'Marked as Done!' : 'Reopened!');
+    });
+  });
+  maintEl.querySelectorAll('[data-del-maint]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.maintenance = state.maintenance.filter(m => m.id !== btn.dataset.delMaint);
+      saveState(); renderAgents();
+      toast('Maintenance item deleted');
+    });
+  });
+
+}
+
+document.getElementById('mClaimDate').addEventListener('change', () => syncMaintAgentFromDate(false));
+document.getElementById('mShift').addEventListener('change', () => syncMaintAgentFromDate(true));
+
+document.getElementById('addMaintBtn').addEventListener('click', () => {
+  ensureMaintArray();
+  const booking = syncMaintAgentFromDate(true);
+  if (!booking) { toast('No booking found on this date'); return; }
+  const note = document.getElementById('mNote').value.trim();
+  if (!note) { toast('Please enter a maintenance note'); return; }
+  state.maintenance.push({
+    id: uid(),
+    bookingId: booking.id,
+    shift: booking.shift,
+    agent: booking.agent,
+    note,
+    amount: Number(document.getElementById('mAmount').value) || 0,
+    done: false,
+    date: todayStr()
+  });
+  document.getElementById('mNote').value = '';
+  document.getElementById('mAmount').value = '';
+  saveState(); renderAgents();
+  toast('Maintenance item added!');
+});
+
+ensureReceiptNumbers();
+renderHeader();
+renderBreakdown();
+renderCalendar();
+
+/* AUTO-SAVE ON CLOSE & LIVE DRAFT RECOVERY */
+const DRAFT_KEY = 'hamza_civicx_drafts_v1';
+
+function flushSaveAll() {
+  saveState();
+  try {
+    const drafts = {
+      mClaimDate: document.getElementById('mClaimDate') ? document.getElementById('mClaimDate').value : '',
+      mAmount: document.getElementById('mAmount') ? document.getElementById('mAmount').value : '',
+      mNote: document.getElementById('mNote') ? document.getElementById('mNote').value : '',
+      setBiz: document.getElementById('setBiz') ? document.getElementById('setBiz').value : '',
+      setCar: document.getElementById('setCar') ? document.getElementById('setCar').value : '',
+      setPlate: document.getElementById('setPlate') ? document.getElementById('setPlate').value : '',
+      setComm: document.getElementById('setComm') ? document.getElementById('setComm').value : ''
+    };
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+  } catch (e) {}
+}
+
+function restoreDrafts() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (d.mNote && document.getElementById('mNote')) {
+      if (d.mClaimDate && document.getElementById('mClaimDate')) document.getElementById('mClaimDate').value = d.mClaimDate;
+      document.getElementById('mAmount').value = d.mAmount || '';
+      document.getElementById('mNote').value = d.mNote;
+    }
+  } catch (e) {}
+}
+
+['mClaimDate','mAmount','mNote','setBiz','setCar','setPlate','setComm'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', flushSaveAll);
+});
+window.addEventListener('beforeunload', flushSaveAll);
+window.addEventListener('pagehide', flushSaveAll);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushSaveAll();
+});
+// Clear maintenance draft after adding
+const addMBtn = document.getElementById('addMaintBtn');
+if (addMBtn) addMBtn.addEventListener('click', () => {
+  setTimeout(() => { try { localStorage.removeItem(DRAFT_KEY); } catch(e){} }, 50);
+});
+restoreDrafts();
+
+</script>
+</body>
+</html>
